@@ -1,0 +1,3968 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="description" content="SharmaV Lab (SharmaLαβ) — Department of Biomedical Sciences, University of Windsor. Researching mRNA translation regulation, learning, memory, synaptic plasticity, and Alzheimer's disease." />
+  <title>SharmaV Lab (SharmaLαβ) | Department of Biomedical Sciences — University of Windsor</title>
+
+  <!-- Academic Typography: Poppins (headers & navigation), Inter (body), Newsreader (serif accents), JetBrains Mono (technical indices), Amiri (fallback for Traditional Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Poppins', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            lab: {
+              deep: '#040c12',
+              surface: '#081520',
+              card: '#0c1d2b',
+              teal: '#22d3ee',
+              amber: '#F59B42',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Three.js for structured & textured 3D scroll neural environment -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <style>
+    :root {
+      --px: 0px;
+      --py: 0px;
+      --scroll-progress: 0;
+      --bg-page: #f6f7f9;
+      --bg-band-alt: #eef2f6;
+      --bg-surface: rgba(255, 255, 255, 0.9);
+      --bg-surface-solid: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-hairline: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --grid-major: rgba(15, 23, 42, 0.055);
+      --grid-minor: rgba(15, 23, 42, 0.025);
+      --rail-line: rgba(15, 23, 42, 0.09);
+      --accent-teal: #0e7490;
+      --accent-amber: #c26d18;
+    }
+
+    html.dark {
+      --bg-page: #040c12;
+      --bg-band-alt: #07131d;
+      --bg-surface: rgba(9, 22, 33, 0.82);
+      --bg-surface-solid: #091621;
+      --text-primary: #eef2f6;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-hairline: rgba(148, 197, 226, 0.14);
+      --border-strong: rgba(148, 197, 226, 0.26);
+      --grid-major: rgba(125, 211, 252, 0.065);
+      --grid-minor: rgba(125, 211, 252, 0.024);
+      --rail-line: rgba(125, 211, 252, 0.12);
+      --accent-teal: #38bdf8;
+      --accent-amber: #F59B42;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.3s ease;
+    }
+
+    /* Poppins header typography across headings and navigation */
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Traditional Arabic display face for the Hero "Human Potential." accent */
+    .font-traditional-arabic {
+      font-family: 'Traditional Arabic', 'Amiri', Georgia, serif;
+      font-style: normal;
+    }
+
+    /* ==========================================================================
+       HERO SECTION & REAL BACKGROUND PHOTO (landing bg-1.jpg)
+       ========================================================================== */
+    #hero {
+      position: relative;
+      z-index: 20;
+      min-height: 100vh;
+      width: 100%;
+      background:
+        radial-gradient(circle at 52% 45%, rgba(16, 78, 108, 0.48) 0%, rgba(5, 24, 38, 0.75) 38%, #02080d 78%),
+        radial-gradient(circle at 82% 32%, rgba(34, 150, 190, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 20% 78%, rgba(18, 95, 128, 0.2) 0%, transparent 45%),
+        #02080d;
+      overflow: hidden;
+    }
+
+    #hero-bg-img {
+      position: absolute;
+      inset: -24px;
+      width: calc(100% + 48px);
+      height: calc(100% + 48px);
+      object-fit: cover;
+      object-position: center;
+      transform: translate3d(var(--px), var(--py), 0) scale(1.03);
+      transition: opacity 0.65s ease, transform 0.14s ease-out;
+      will-change: transform, opacity;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Subtle edge scrims to keep typography legible while keeping the central neuron crystal clear */
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(2, 10, 16, 0.56) 0%, rgba(2, 10, 16, 0.08) 26%, rgba(2, 10, 16, 0.08) 64%, rgba(2, 10, 16, 0.74) 100%),
+        radial-gradient(ellipse at 18% 82%, rgba(2, 10, 16, 0.62) 0%, transparent 54%);
+    }
+
+    /* Hero drag-and-drop highlight when previewing local files */
+    #hero.drag-active::after {
+      content: 'Drop landing bg-1.jpg or landing logo.png to preview';
+      position: absolute;
+      inset: 20px;
+      z-index: 45;
+      border: 2px dashed rgba(56, 189, 248, 0.75);
+      border-radius: 24px;
+      background: rgba(3, 14, 24, 0.72);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e0f2fe;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       FLOATING GLASSMORPHIC TOP NAVBAR
+       ========================================================================== */
+    .glass-nav-pill {
+      background: linear-gradient(135deg, rgba(8, 30, 42, 0.78) 0%, rgba(5, 21, 31, 0.72) 100%);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-link-item {
+      position: relative;
+      font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: rgba(241, 245, 249, 0.88);
+      padding: 0.35rem 0.65rem;
+      border-radius: 9999px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link-item:hover,
+    .nav-link-item.active {
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .nav-link-item.active::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 2px;
+      width: 18px;
+      height: 2px;
+      border-radius: 9999px;
+      background: #F59B42;
+      transform: translateX(-50%);
+    }
+
+    /* Top Bar Global Search Input */
+    .top-search-wrap {
+      background: rgba(2, 13, 21, 0.55);
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .top-search-wrap:focus-within {
+      border-color: rgba(245, 155, 66, 0.65);
+      background: rgba(2, 13, 21, 0.84);
+      box-shadow: 0 0 0 3px rgba(245, 155, 66, 0.16);
+    }
+
+    /* Global Search Dropdown Panel */
+    #global-search-results {
+      position: fixed;
+      top: 84px;
+      left: 50%;
+      width: min(680px, 92vw);
+      max-height: min(68vh, 520px);
+      overflow-y: auto;
+      z-index: 65;
+      border-radius: 20px;
+      background: rgba(6, 20, 31, 0.94);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(-8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    #global-search-results.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       CORRECTED DAY / NIGHT THEME TOGGLE PILL
+       - Bright/Light Mode (default, aria-checked="false"): Blue Sky + Clouds + Golden Sun
+       - Dark Mode         (aria-checked="true"):           Starry Night + Crescent Moon
+       ========================================================================== */
+    .theme-toggle-pill {
+      position: relative;
+      width: 62px;
+      height: 30px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 62%, #bae6fd 100%);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(0, 0, 0, 0.25);
+      transition: background 0.45s ease, border-color 0.35s ease;
+    }
+
+    .theme-toggle-pill[aria-checked="true"] {
+      background: linear-gradient(180deg, #071326 0%, #0f2544 65%, #17355c 100%);
+      border-color: rgba(147, 197, 253, 0.32);
+    }
+
+    .toggle-clouds {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.35s ease, transform 0.4s ease;
+    }
+
+    .theme-toggle-pill[aria-checked="true"] .toggle-clouds {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .toggle-cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 9999px;
+    }
+
+    .toggle-cloud-1 { width: 22px; height: 10px; right: 5px; bottom: 2px; }
+    .toggle-cloud-2 { width: 13px; height: 13px; right: 10px; bottom: 5px; }
+    .toggle-cloud-3 { width: 10px; height: 10px; right: 2px; bottom: 5px; }
+
+    .toggle-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.35s ease, transform 0.4s ease;
+    }
+
+    .theme-toggle-pill[aria-checked="true"] .toggle-stars {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toggle-star {
+      position: absolute;
+      background: #e0f2fe;
+      border-radius: 9999px;
+      box-shadow: 0 0 4px rgba(224, 242, 254, 0.9);
+    }
+
+    .toggle-orb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #fef08a 0%, #facc15 55%, #f59e0b 100%);
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.8);
+      transition: transform 0.42s cubic-bezier(0.34, 1.45, 0.64, 1), background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .toggle-orb::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      right: -3px;
+      width: 17px;
+      height: 17px;
+      border-radius: 9999px;
+      background: #0f2544;
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .theme-toggle-pill[aria-checked="true"] .toggle-orb {
+      transform: translateX(32px);
+      background: radial-gradient(circle at 35% 35%, #f8fafc 0%, #e2e8f0 70%, #cbd5e1 100%);
+      box-shadow: 0 0 10px rgba(226, 232, 240, 0.72);
+    }
+
+    .theme-toggle-pill[aria-checked="true"] .toggle-orb::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ==========================================================================
+       HERO FROSTED GLASS CTA PILLS (Matching Original Landing Page)
+       ========================================================================== */
+    .cta-pill-teal {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 158px;
+      padding: 0.78rem 1.75rem;
+      border-radius: 9999px;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f8fafc;
+      background: linear-gradient(135deg, rgba(16, 62, 78, 0.56) 0%, rgba(8, 36, 48, 0.44) 100%);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .cta-pill-teal:hover {
+      transform: translateY(-2px);
+      border-color: rgba(125, 211, 252, 0.62);
+      background: linear-gradient(135deg, rgba(22, 82, 102, 0.72) 0%, rgba(12, 50, 66, 0.58) 100%);
+      box-shadow: 0 14px 34px rgba(14, 165, 233, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    }
+
+    .cta-pill-amber {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 158px;
+      padding: 0.78rem 1.75rem;
+      border-radius: 9999px;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fffbeb;
+      background: linear-gradient(135deg, rgba(217, 130, 43, 0.78) 0%, rgba(180, 98, 24, 0.68) 100%);
+      border: 1px solid rgba(253, 186, 116, 0.48);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(217, 119, 6, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .cta-pill-amber:hover {
+      transform: translateY(-2px);
+      border-color: rgba(254, 215, 170, 0.8);
+      background: linear-gradient(135deg, rgba(235, 145, 52, 0.9) 0%, rgba(196, 108, 28, 0.82) 100%);
+      box-shadow: 0 16px 38px rgba(245, 155, 66, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    /* ==========================================================================
+       LOGO RENDERING (Auto-transparent PNG + CSS screen blend fallback + SVG)
+       ========================================================================== */
+    .logo-img-screen {
+      mix-blend-mode: screen;
+      filter: contrast(1.08) brightness(1.04);
+    }
+
+    .logo-slot img {
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       HIGHLY DEFINED SCIENTIFIC ARCHITECTURAL BACKGROUND (MAIN CONTENT ONLY)
+       Transparent stage lets the detailed textured 3D scroll canvas shine through.
+       ========================================================================== */
+    .lab-main-stage {
+      position: relative;
+      z-index: 10;
+      background: transparent;
+    }
+
+    /* Precision laboratory drafting micro-grid & subtle tactile coordinate texture */
+    .lab-grid-backdrop {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle at 1px 1px, var(--grid-major) 1px, transparent 0),
+        linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+      background-size: 24px 24px, 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+      background-position: top center;
+    }
+
+    /* Architectural container guide-rails framing the 1160px editorial column */
+    .lab-column-rails {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: min(1160px, calc(100% - 2.5rem));
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 1;
+      border-left: 1px solid var(--rail-line);
+      border-right: 1px solid var(--rail-line);
+    }
+
+    @media (min-width: 1024px) {
+      .lab-column-rails::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 1px;
+        background: linear-gradient(180deg, transparent 0%, var(--grid-minor) 12%, var(--grid-minor) 88%, transparent 100%);
+      }
+    }
+
+    /* Distinct semi-translucent tonal bands so the 3D textured scene stays vivid yet legible */
+    .lab-band {
+      position: relative;
+      z-index: 2;
+    }
+
+    .lab-band-elevated {
+      background: linear-gradient(
+        180deg,
+        rgba(4, 12, 18, 0.42) 0%,
+        rgba(4, 12, 18, 0.22) 50%,
+        rgba(4, 12, 18, 0.44) 100%
+      );
+    }
+
+    html:not(.dark) .lab-band-elevated {
+      background: linear-gradient(
+        180deg,
+        rgba(246, 247, 249, 0.56) 0%,
+        rgba(246, 247, 249, 0.34) 50%,
+        rgba(246, 247, 249, 0.58) 100%
+      );
+    }
+
+    .lab-band-recessed {
+      background: linear-gradient(
+        180deg,
+        rgba(7, 20, 31, 0.54) 0%,
+        rgba(8, 22, 34, 0.38) 50%,
+        rgba(7, 20, 31, 0.54) 100%
+      );
+      box-shadow: inset 0 1px 0 var(--border-hairline), inset 0 -1px 0 var(--border-hairline);
+    }
+
+    html:not(.dark) .lab-band-recessed {
+      background: linear-gradient(
+        180deg,
+        rgba(232, 238, 245, 0.64) 0%,
+        rgba(238, 242, 246, 0.46) 50%,
+        rgba(232, 238, 245, 0.64) 100%
+      );
+    }
+
+    /* Precision corner registration markers on major section frames */
+    .lab-section-frame {
+      position: relative;
+    }
+
+    .lab-section-frame::before,
+    .lab-section-frame::after {
+      content: '+';
+      position: absolute;
+      top: -11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1;
+      color: var(--accent-teal);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .lab-section-frame::before { left: -5px; }
+    .lab-section-frame::after { right: -5px; }
+
+    /* ==========================================================================
+       THREE.JS HIGH-DETAIL TEXTURED 3D SCROLL STAGE (Fixed beneath <main>)
+       ========================================================================== */
+    #three-scroll-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.55s ease;
+    }
+
+    /* ==========================================================================
+       ACADEMIC LAB SURFACES, 3D SCROLL REVEAL & MAP FRAME
+       ========================================================================== */
+    .lab-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.28s ease;
+    }
+
+    .lab-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 14px 34px -14px rgba(2, 12, 22, 0.34);
+    }
+
+    html:not(.dark) .lab-card {
+      box-shadow: 0 2px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    html:not(.dark) .lab-card:hover {
+      border-color: rgba(14, 116, 144, 0.34);
+      box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    .hairline-border {
+      border-color: var(--border-hairline);
+    }
+
+    /* Google Maps adaptive dark-theme filter (toggleable by user) */
+    .map-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      transition: filter 0.35s ease;
+    }
+
+    html.dark .map-iframe.map-dark-filter {
+      filter: invert(90%) hue-rotate(185deg) saturate(82%) brightness(92%) contrast(94%);
+    }
+
+    html:not(.dark) #map-style-toggle {
+      display: none;
+    }
+
+    /* 3D Perspective Scroll Choreography */
+    .scroll-3d {
+      opacity: 0;
+      transform: perspective(1000px) translate3d(0, 22px, -18px) rotateX(3deg);
+      transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .scroll-3d.is-visible {
+      opacity: 1;
+      transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-3d {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* Search Deep-Link Highlight Pulse */
+    @keyframes targetPulse {
+      0% { box-shadow: 0 0 0 0 rgba(245, 155, 66, 0.65); }
+      70% { box-shadow: 0 0 0 14px rgba(245, 155, 66, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 155, 66, 0); }
+    }
+
+    .search-highlight {
+      animation: targetPulse 1.4s ease-out 2;
+      border-color: rgba(245, 155, 66, 0.75) !important;
+    }
+
+    /* Filter pills */
+    .filter-pill {
+      padding: 0.42rem 0.95rem;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      background: transparent;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      color: var(--text-primary);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .filter-pill.active {
+      background: #0e7490;
+      border-color: #0e7490;
+      color: #ffffff;
+    }
+
+    html.dark .filter-pill.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
+    }
+
+    /* Dark Glass Institutional Footer */
+    .dark-glass-footer {
+      background: linear-gradient(180deg, rgba(4, 15, 24, 0.94) 0%, #02080d 100%);
+      border-top: 1px solid rgba(125, 211, 252, 0.14);
+      color: #cbd5e1;
+    }
+
+    /* Toast Notification Stack */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 22px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(2, 10, 17, 0.76);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-amber-500/25 selection:text-slate-900 dark:selection:text-amber-100">
+  <!-- Background 3D Scroll Neural Connectome Canvas (appears smoothly below hero) -->
+  <canvas id="three-scroll-stage" aria-hidden="true"></canvas>
+
+  <!-- Hidden file inputs for local asset preview -->
+  <input id="local-bg-input" type="file" accept="image/*" class="hidden" />
+  <input id="local-logo-input" type="file" accept="image/*" class="hidden" />
+
+  <!-- ========================================================================
+       FLOATING GLASSMORPHIC TOP NAVBAR (with integrated Global Search Bar)
+       ======================================================================== -->
+  <header class="fixed top-4 sm:top-5 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
+    <nav
+      id="top-nav"
+      aria-label="Primary Navigation"
+      class="glass-nav-pill pointer-events-auto max-w-[1220px] mx-auto rounded-full px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2 sm:gap-4"
+    >
+      <!-- Left: Exact SharmaLab Logo -->
+      <a href="#hero" class="flex items-center shrink-0 focus:outline-none group" aria-label="SharmaV Lab Home">
+        <div class="logo-slot h-8 sm:h-9 flex items-center" data-variant="navbar"></div>
+      </a>
+
+      <!-- Center: Poppins Navigation Links (desktop) -->
+      <div class="hidden lg:flex items-center gap-1 xl:gap-2">
+        <a href="#research" class="nav-link-item" data-section="research">Research</a>
+        <a href="#publications" class="nav-link-item" data-section="publications">Publications</a>
+        <a href="#resources" class="nav-link-item" data-section="resources">Resources</a>
+        <a href="#people" class="nav-link-item" data-section="people">People</a>
+        <a href="#contact" class="nav-link-item" data-section="contact">Contact</a>
+      </div>
+
+      <!-- Right: Global Search Bar + Corrected Day/Night Switch + Menu Drawer Button -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Global Search Bar in Top Tab -->
+        <div class="top-search-wrap hidden md:flex items-center rounded-full px-3 py-1.5 w-44 lg:w-52 xl:w-60 focus-within:w-64 transition-all duration-300">
+          <svg class="w-4 h-4 text-sky-300/75 shrink-0 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="global-search-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Search lab..."
+            aria-label="Search research, publications, resources, and people"
+            class="w-full bg-transparent text-xs sm:text-[13px] text-slate-100 placeholder-slate-400 focus:outline-none"
+          />
+          <kbd class="hidden xl:inline-block ml-1.5 px-1.5 py-0.5 text-[10px] font-mono text-sky-200/70 bg-white/10 rounded">/</kbd>
+        </div>
+
+        <!-- Mobile Search Icon Trigger -->
+        <button
+          id="mobile-search-btn"
+          type="button"
+          aria-label="Open search"
+          class="md:hidden w-9 h-9 rounded-full flex items-center justify-center bg-white/10 hover:bg-white/20 border border-sky-200/20 text-slate-100 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+
+        <!-- Corrected Theme Toggle Switch (Bright/Light = Day/Sun by default, Dark = Night/Moon) -->
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Toggle Light and Dark theme"
+          title="Switch between Bright Mode (Day) and Dark Mode (Night)"
+          class="theme-toggle-pill"
+        >
+          <span class="toggle-clouds" aria-hidden="true">
+            <span class="toggle-cloud toggle-cloud-1"></span>
+            <span class="toggle-cloud toggle-cloud-2"></span>
+            <span class="toggle-cloud toggle-cloud-3"></span>
+          </span>
+          <span class="toggle-stars" aria-hidden="true">
+            <span class="toggle-star" style="width:2.5px;height:2.5px;top:6px;left:9px;"></span>
+            <span class="toggle-star" style="width:2px;height:2px;top:16px;left:15px;"></span>
+            <span class="toggle-star" style="width:3px;height:3px;top:10px;left:22px;"></span>
+            <span class="toggle-star" style="width:2px;height:2px;top:21px;left:8px;"></span>
+          </span>
+          <span class="toggle-orb" aria-hidden="true"></span>
+        </button>
+
+        <!-- Circular Glass Hamburger Menu Button -->
+        <button
+          id="drawer-open-btn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          class="w-9 h-9 rounded-full flex items-center justify-center bg-white/10 hover:bg-white/20 border border-sky-200/25 text-slate-100 transition shrink-0"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Global Top Search Instant Results Panel -->
+  <div id="global-search-results" role="listbox" aria-label="Search results">
+    <div class="px-4 py-3 border-b border-sky-300/15 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 flex-1 md:hidden">
+        <svg class="w-4 h-4 text-sky-300/75 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input
+          id="mobile-global-search-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Search research, papers, people..."
+          class="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none"
+        />
+      </div>
+      <span id="global-search-status" class="hidden md:inline text-[11px] font-mono uppercase tracking-widest text-sky-300/80">Quick Lab Search</span>
+      <button id="close-search-btn" type="button" class="text-[11px] font-mono uppercase tracking-wider text-slate-400 hover:text-white px-2 py-0.5 rounded bg-white/5">ESC</button>
+    </div>
+    <div id="global-search-list" class="p-2.5 space-y-1"></div>
+  </div>
+
+  <!-- ========================================================================
+       SLIDE-OVER NAVIGATION DRAWER
+       ======================================================================== -->
+  <div id="nav-drawer-overlay" class="fixed inset-0 z-[70] hidden modal-backdrop transition-opacity">
+    <aside
+      id="nav-drawer-panel"
+      aria-label="Lab Menu"
+      class="ml-auto h-full w-full max-w-sm bg-[#061622]/96 border-l border-sky-300/15 text-slate-100 flex flex-col justify-between p-6 overflow-y-auto shadow-2xl"
+    >
+      <div>
+        <!-- Drawer Header -->
+        <div class="flex items-center justify-between pb-5 border-b border-sky-300/15">
+          <div class="logo-slot h-9 flex items-center" data-variant="drawer"></div>
+          <button
+            id="drawer-close-btn"
+            type="button"
+            aria-label="Close menu"
+            class="w-9 h-9 rounded-full flex items-center justify-center bg-white/10 hover:bg-white/20 text-slate-200 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Drawer Links -->
+        <div class="py-6 space-y-1.5">
+          <a href="#hero" class="drawer-nav-link block px-4 py-3 rounded-xl font-heading text-base font-medium text-slate-200 hover:bg-white/10 hover:text-white transition">Home</a>
+          <a href="#research" class="drawer-nav-link block px-4 py-3 rounded-xl font-heading text-base font-medium text-slate-200 hover:bg-white/10 hover:text-white transition">Research Program</a>
+          <a href="#publications" class="drawer-nav-link block px-4 py-3 rounded-xl font-heading text-base font-medium text-slate-200 hover:bg-white/10 hover:text-white transition">Publications</a>
+          <a href="#resources" class="drawer-nav-link block px-4 py-3 rounded-xl font-heading text-base font-medium text-slate-200 hover:bg-white/10 hover:text-white transition">Courses, Funding &amp; Links</a>
+          <a href="#people" class="drawer-nav-link block px-4 py-3 rounded-xl font-heading text-base font-medium text-slate-200 hover:bg-white/10 hover:text-white transition">People</a>
+          <a href="#contact" class="drawer-nav-link block px-4 py-3 rounded-xl font-heading text-base font-medium text-slate-200 hover:bg-white/10 hover:text-white transition">Contact</a>
+        </div>
+
+        <!-- Drawer Quick Actions -->
+        <div class="pt-4 border-t border-sky-300/15 space-y-2.5">
+          <button
+            type="button"
+            data-open-join="true"
+            class="w-full py-3 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-medium text-sm transition flex items-center justify-center gap-2"
+          >
+            <span>Open Positions &amp; How to Apply</span>
+          </button>
+        </div>
+
+        <!-- Always-Accessible Local Assets & Transparent PNG Export Tool -->
+        <details open class="mt-6 rounded-xl bg-white/5 border border-sky-300/20 p-4 text-xs text-slate-300">
+          <summary class="cursor-pointer font-mono uppercase tracking-wider text-sky-300 select-none">
+            Uploaded BG &amp; Logo Controls
+          </summary>
+          <p class="mt-2.5 text-slate-400 leading-relaxed">
+            Upload your local <code class="text-sky-200">landing bg-1.jpg</code> and <code class="text-sky-200">landing logo.png</code> at any time. Black backgrounds on the logo are removed automatically.
+          </p>
+          <div class="mt-3 space-y-1.5 font-mono text-[11px] bg-black/25 rounded-lg p-2.5 border border-white/10">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-400">Hero BG:</span>
+              <span id="status-bg-label" class="text-sky-300 truncate">Checking file...</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-slate-400">Lab Logo:</span>
+              <span id="status-logo-label" class="text-amber-300 truncate">Checking file...</span>
+            </div>
+          </div>
+          <div class="mt-3 grid grid-cols-1 gap-2">
+            <button id="drawer-load-bg-btn" type="button" class="px-3 py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-100 font-medium transition text-left">
+              Upload Hero Background (.jpg / .png)
+            </button>
+            <button id="drawer-load-logo-btn" type="button" class="px-3 py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-100 font-medium transition text-left">
+              Upload Logo (Auto Remove Black BG)
+            </button>
+            <button id="download-transparent-logo-btn" type="button" class="px-3 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-100 font-medium transition text-left disabled:opacity-40" disabled>
+              Download Transparent Logo (.png)
+            </button>
+            <button id="drawer-reset-assets-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 font-mono text-[11px] transition text-left">
+              Reset to Default Files
+            </button>
+          </div>
+        </details>
+      </div>
+
+      <p class="mt-8 text-[11px] text-slate-400 font-mono leading-relaxed">
+        Department of Biomedical Sciences · Office: Room 306, Lab: Room 304 · Biology Building, 401 Sunset Ave, Windsor, ON N9B 3P4
+      </p>
+    </aside>
+  </div>
+
+  <!-- ========================================================================
+       1. FULL-BLEED LANDING HERO (Matches Original Landing Page)
+       ======================================================================== -->
+  <section id="hero" class="relative flex flex-col justify-end min-h-screen z-20">
+    <!-- Real Uploaded Background Photo (landing bg-1.jpg) -->
+    <img
+      id="hero-bg-img"
+      src="landing bg-1.jpg"
+      alt="Bioluminescent multipolar neuron microscopy background"
+      draggable="false"
+      class="opacity-0"
+    />
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <!-- Always-Accessible Floating Asset Uploader Bar (Collapsible to a compact chip) -->
+    <div
+      id="sandbox-asset-pill"
+      class="fixed bottom-5 left-5 z-40 max-w-[92vw] rounded-full px-3.5 py-2 bg-[#061824]/92 backdrop-blur-xl border border-sky-300/25 shadow-2xl flex flex-wrap items-center gap-2 text-xs text-sky-100"
+      role="region"
+      aria-label="Upload hero background and logo"
+    >
+      <span class="font-mono text-[10px] uppercase tracking-wider text-slate-300 pl-1">Assets:</span>
+      <button id="pill-load-bg-btn" type="button" class="px-2.5 py-1 rounded-full bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/30 text-sky-100 font-medium transition">
+        Upload BG
+      </button>
+      <button id="pill-load-logo-btn" type="button" class="px-2.5 py-1 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/30 text-amber-100 font-medium transition">
+        Upload Logo
+      </button>
+      <button id="pill-reset-btn" type="button" class="px-2 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-slate-300 font-mono text-[11px] transition">
+        Reset
+      </button>
+      <button id="pill-dismiss-btn" type="button" aria-label="Minimize asset uploader" title="Minimize" class="w-6 h-6 rounded-full hover:bg-white/10 text-slate-400 hover:text-white flex items-center justify-center">
+        ✕
+      </button>
+    </div>
+
+    <!-- Minimized Restore Chip for Asset Uploader -->
+    <button
+      id="asset-restore-chip"
+      type="button"
+      aria-label="Open background and logo uploader"
+      class="hidden fixed bottom-5 left-5 z-40 rounded-full px-3.5 py-2 bg-[#061824]/88 hover:bg-[#082233] backdrop-blur-xl border border-sky-300/25 shadow-xl text-[11px] font-mono uppercase tracking-wider text-sky-200 transition flex items-center gap-2"
+    >
+      <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+      <span>BG / Logo</span>
+    </button>
+
+    <!-- Hero Foreground Composition -->
+    <div id="hero-foreground" class="relative z-10 w-full max-w-[1220px] mx-auto px-5 sm:px-7 lg:px-8 pt-28 pb-14 sm:pb-20 flex flex-col md:flex-row md:items-end justify-between gap-10 transition-transform duration-100 will-change-transform">
+      <!-- Bottom-Left Headline & Frosted Glass CTAs -->
+      <div class="max-w-xl">
+        <h1 class="leading-[1.1] tracking-tight">
+          <span class="block font-heading font-semibold text-white text-[clamp(1.85rem,3vw,2.65rem)] drop-shadow-[0_4px_18px_rgba(0,0,0,0.7)]">
+            Where neuroscience meets
+          </span>
+          <span class="block font-traditional-arabic font-bold text-[#F59B42] text-[clamp(2.65rem,4.5vw,4.1rem)] leading-[1.04] mt-1 drop-shadow-[0_4px_24px_rgba(245,155,66,0.34)]">
+            Human Potential.
+          </span>
+        </h1>
+
+        <div class="mt-8 sm:mt-10 flex flex-wrap items-center gap-4">
+          <a href="#contact" class="cta-pill-teal">Contact Us</a>
+          <button type="button" data-open-join="true" class="cta-pill-amber">Join Us</button>
+        </div>
+      </div>
+
+      <!-- Bottom-Right Exact Logo with University of Windsor Lockup -->
+      <div class="md:self-end flex md:justify-end">
+        <div
+          class="logo-slot w-[clamp(220px,23vw,320px)] flex items-center md:justify-end"
+          data-variant="hero"
+        ></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       MAIN ACADEMIC LAB CONTENT
+       Structured architectural grid, tonal bands, and column framing (below hero)
+       ======================================================================== -->
+  <main class="lab-main-stage z-10">
+    <!-- Precision Laboratory Drafting Grid & Container Column Rails -->
+    <div class="lab-grid-backdrop" aria-hidden="true"></div>
+    <div class="lab-column-rails" aria-hidden="true"></div>
+
+    <!-- ======================================================================
+         01 / RESEARCH PROGRAM & NEWS
+         ====================================================================== -->
+    <section id="research" class="lab-band lab-band-elevated py-24 sm:py-32 lg:py-36 px-5 sm:px-8 border-t hairline-border">
+      <div class="lab-section-frame max-w-[1160px] mx-auto px-2 sm:px-6">
+        <!-- Numbered Editorial Header -->
+        <div class="scroll-3d grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12 border-b hairline-border">
+          <div class="lg:col-span-7">
+            <p class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-700 dark:text-sky-400">
+              01 / About &amp; Research Interests
+            </p>
+            <h2 class="mt-3 font-heading text-3xl sm:text-4xl lg:text-[2.55rem] font-semibold tracking-tight leading-[1.16]">
+              Molecular &amp; cellular mechanisms of learning, memory, and neurodegeneration.
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-[15px] sm:text-base leading-[1.78] text-slate-600 dark:text-slate-300">
+              Welcome to the SharmaV Lab in the Department of Biomedical Sciences at the University of Windsor. We combine behavioral, electrophysiological, and biochemical approaches to uncover how mRNA translation regulation governs memory consolidation and to develop therapeutic strategies for brain disorders such as Alzheimer’s disease.
+            </p>
+          </div>
+        </div>
+
+        <!-- Factual Institutional Laboratory Profile Strip -->
+        <div class="scroll-3d grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x hairline-border border-b hairline-border py-7 mb-14">
+          <div class="py-3 sm:px-5 first:sm:pl-0">
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Department</p>
+            <p class="mt-1.5 font-heading text-base font-semibold text-slate-900 dark:text-white">Biomedical Sciences</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">University of Windsor</p>
+          </div>
+          <div class="py-3 sm:px-5">
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Facility</p>
+            <p class="mt-1.5 font-heading text-base font-semibold text-slate-900 dark:text-white">Biology Building</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Office 306 · Lab 304 (3rd Floor)</p>
+          </div>
+          <div class="py-3 sm:px-5">
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Areas of Expertise</p>
+            <p class="mt-1.5 font-heading text-base font-semibold text-slate-900 dark:text-white">Translation &amp; Plasticity</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Learning, Memory &amp; Alzheimer’s</p>
+          </div>
+          <div class="py-3 sm:px-5">
+            <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Approaches</p>
+            <p class="mt-1.5 font-heading text-base font-semibold text-slate-900 dark:text-white">Behavioral · Electrophysiology</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">&amp; Biochemical Methods</p>
+          </div>
+        </div>
+
+        <!-- Two Major Research Directions -->
+        <div class="scroll-3d lab-card rounded-2xl p-6 sm:p-8 mb-10">
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-700 dark:text-sky-400">
+            Core Scientific Focus
+          </p>
+          <p class="mt-3 text-[15px] leading-[1.78] text-slate-600 dark:text-slate-300 max-w-4xl">
+            While many studies focus on transcriptional gene regulation, our work demonstrates that regulating the cellular proteome at the level of <strong class="font-semibold text-slate-900 dark:text-white">mRNA translation</strong> is essential for normal brain function—including memory consolidation—and that dysregulated translation control contributes to neuropsychiatric and neurodegenerative disorders.
+          </p>
+          <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="p-5 rounded-xl bg-slate-50/90 dark:bg-white/5 border hairline-border">
+              <span class="font-mono text-xs font-semibold text-amber-700 dark:text-amber-400">01 · BASIC MECHANISMS</span>
+              <p class="mt-2 text-sm sm:text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
+                Studying the biology of altered mRNA translation in specific brain cell types during cognitive processes such as perception, learning, memory, and decision-making.
+              </p>
+            </div>
+            <div class="p-5 rounded-xl bg-slate-50/90 dark:bg-white/5 border hairline-border">
+              <span class="font-mono text-xs font-semibold text-cyan-700 dark:text-sky-400">02 · THERAPEUTIC STRATEGIES</span>
+              <p class="mt-2 text-sm sm:text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
+                Developing new pharmacological and molecular therapeutic strategies to correct dysregulated translation and metabolic stress in brain disorders.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Grounded Research Pillars -->
+        <div id="research-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7"></div>
+
+        <!-- Lab News Spotlight (JCI QR2 Inhibitors Study) -->
+        <article id="news-qr2-jci" class="scroll-3d lab-card mt-10 rounded-2xl p-7 sm:p-9 border-l-4 border-l-amber-500">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-0.5 rounded-full font-mono text-[10px] uppercase tracking-widest bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">
+                Lab News · Collaborative Breakthrough
+              </span>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Journal of Clinical Investigation</span>
+            </div>
+            <a
+              href="https://jci.org/articles/view/162120/pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-cyan-700 dark:text-sky-300 hover:underline"
+            >
+              <span>Read Full JCI Article (PDF)</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <h3 class="mt-4 font-heading text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white leading-snug">
+            Specific quinone reductase 2 inhibitors reduce metabolic burden and reverse Alzheimer’s disease phenotype in mice
+          </h3>
+          <p class="mt-3 text-sm sm:text-[15px] leading-[1.78] text-slate-600 dark:text-slate-300">
+            Biological aging creates prolonged, accumulative metabolic stress—the major risk factor for Alzheimer’s disease (AD) and cognitive decline. In this collaborative study, we identified a pathway in which quinone reductase 2 (QR2) acts as a metabolic buffer and removable memory constraint within neurons, becoming overexpressed with age. Chronic inhibition with highly specific QR2 inhibitors (QR2is) reduced age-related metabolic stress, mitigated cognitive decline, and reversed the Alzheimer’s disease phenotype in mice, highlighting QR2i as a promising first-in-class therapeutic candidate.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         02 / PUBLICATIONS (Featured & Complete Peer-Reviewed Record)
+         ====================================================================== -->
+    <section id="publications" class="lab-band lab-band-recessed py-24 sm:py-32 lg:py-36 px-5 sm:px-8">
+      <div class="lab-section-frame max-w-[1160px] mx-auto px-2 sm:px-6">
+        <div class="scroll-3d flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b hairline-border">
+          <div class="max-w-2xl">
+            <p class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-700 dark:text-sky-400">
+              02 / Publications
+            </p>
+            <h2 class="mt-3 font-heading text-3xl sm:text-4xl lg:text-[2.55rem] font-semibold tracking-tight leading-[1.16]">
+              Featured &amp; peer-reviewed research.
+            </h2>
+            <p id="pub-count-note" class="mt-2 text-xs font-mono text-slate-500 dark:text-slate-400"></p>
+          </div>
+
+          <!-- Topic Filter Pills -->
+          <div id="pub-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter publications by category">
+            <button type="button" class="filter-pill active" data-topic="featured">Featured</button>
+            <button type="button" class="filter-pill" data-topic="all">All (22)</button>
+            <button type="button" class="filter-pill" data-topic="translation">mRNA Translation &amp; ISR</button>
+            <button type="button" class="filter-pill" data-topic="memory">Memory &amp; Plasticity</button>
+            <button type="button" class="filter-pill" data-topic="alzheimers">Alzheimer’s &amp; Aging</button>
+            <button type="button" class="filter-pill" data-topic="disorders">Disorders &amp; Methods</button>
+          </div>
+        </div>
+
+        <!-- Editorial CV-style Publications List -->
+        <div id="publications-list" class="divide-y hairline-border"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         03 / COURSES, RESEARCH FUNDING & RESOURCES
+         ====================================================================== -->
+    <section id="resources" class="lab-band lab-band-elevated py-24 sm:py-32 lg:py-36 px-5 sm:px-8">
+      <div class="lab-section-frame max-w-[1160px] mx-auto px-2 sm:px-6">
+        <div class="scroll-3d grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12 border-b hairline-border">
+          <div class="lg:col-span-7">
+            <p class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-700 dark:text-sky-400">
+              03 / Courses, Funding &amp; Resources
+            </p>
+            <h2 class="mt-3 font-heading text-3xl sm:text-4xl lg:text-[2.55rem] font-semibold tracking-tight leading-[1.16]">
+              Teaching, active grant support, and experimental protocols.
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-[15px] sm:text-base leading-[1.78] text-slate-600 dark:text-slate-300">
+              Undergraduate and graduate course offerings in Biomedical Sciences, competitive research funding, published protocols, and external scholarly profiles.
+            </p>
+          </div>
+        </div>
+
+        <!-- Research Funding Card (WE-SPARK Health Institute) -->
+        <article id="funding-wespark" class="scroll-3d lab-card mt-12 rounded-2xl p-7 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-700 dark:text-sky-400">
+              Research Funding · 2023
+            </span>
+            <span class="px-2.5 py-1 rounded-full font-mono text-[11px] bg-cyan-600/10 text-cyan-800 dark:text-sky-300 border border-cyan-600/20">
+              WE-SPARK Health Institute — Igniting Discovery Grants
+            </span>
+          </div>
+          <h3 class="mt-3.5 font-heading text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">
+            Identification of cell-type-specific dysregulated mRNA translation in Alzheimer’s disease
+          </h3>
+          <p class="mt-3 text-sm sm:text-[15px] leading-[1.78] text-slate-600 dark:text-slate-300">
+            Supported by the WE-SPARK Igniting Discovery Grants Program for pioneering health research, this project tests the hypothesis that mRNA translation dysregulation in specific brain cell types promotes neurotoxicity in Alzheimer’s disease (AD). Our objective is to identify the eIF2α kinases responsible for altering p-eIF2α levels, long-lasting synaptic plasticity, and long-term memory in AD.
+          </p>
+        </article>
+
+        <!-- Courses & Published Protocols Grid -->
+        <div id="resources-grid" class="mt-7 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7"></div>
+
+        <!-- Academic & Social Links Bar -->
+        <div class="scroll-3d lab-card mt-8 rounded-2xl p-6 sm:p-7">
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 mb-4">
+            Academic Profiles &amp; Lab Links
+          </p>
+          <div class="flex flex-wrap gap-2.5 text-xs sm:text-sm">
+            <a href="https://www.uwindsor.ca/science/biomedical-sciences/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl border hairline-border hover:border-cyan-500/60 text-slate-700 dark:text-slate-200 font-medium transition">
+              Biomedical Sciences, UWindsor ↗
+            </a>
+            <a href="https://scholar.google.com/scholar?q=%22Vijendra+Sharma%22+eIF2%CE%B1+OR+PERK" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl border hairline-border hover:border-cyan-500/60 text-slate-700 dark:text-slate-200 font-medium transition">
+              Google Scholar ↗
+            </a>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Sharma+V%5BAuthor%5D+AND+(eIF2a+OR+PERK+OR+4E-BP2+OR+QR2)" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl border hairline-border hover:border-cyan-500/60 text-slate-700 dark:text-slate-200 font-medium transition">
+              PubMed ↗
+            </a>
+            <a href="https://www.wesparkhealth.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl border hairline-border hover:border-cyan-500/60 text-slate-700 dark:text-slate-200 font-medium transition">
+              WE-SPARK Health Institute ↗
+            </a>
+            <a href="https://www.researchgate.net/search/researcher?q=Vijendra+Sharma+Windsor" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl border hairline-border hover:border-cyan-500/60 text-slate-700 dark:text-slate-200 font-medium transition">
+              ResearchGate ↗
+            </a>
+            <a href="https://x.com/SharmaVLab" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl border hairline-border hover:border-amber-500/60 text-slate-700 dark:text-slate-200 font-mono text-xs transition">
+              X: @SharmaVLab ↗
+            </a>
+            <a href="https://x.com/DrSharma_V" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl border hairline-border hover:border-amber-500/60 text-slate-700 dark:text-slate-200 font-mono text-xs transition">
+              X: @DrSharma_V ↗
+            </a>
+            <a href="https://www.facebook.com/Sharmavlab" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl border hairline-border hover:border-cyan-500/60 text-slate-700 dark:text-slate-200 font-medium transition">
+              Facebook: Sharmavlab ↗
+            </a>
+            <a href="https://www.linkedin.com/search/results/all/?keywords=Vijendra%20Sharma%20University%20of%20Windsor" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl border hairline-border hover:border-cyan-500/60 text-slate-700 dark:text-slate-200 font-medium transition">
+              LinkedIn: Vijendra Sharma ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         04 / MEET THE TEAM
+         ====================================================================== -->
+    <section id="people" class="lab-band lab-band-recessed py-24 sm:py-32 lg:py-36 px-5 sm:px-8">
+      <div class="lab-section-frame max-w-[1160px] mx-auto px-2 sm:px-6">
+        <div class="scroll-3d flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b hairline-border">
+          <div class="max-w-2xl">
+            <p class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-700 dark:text-sky-400">
+              04 / Meet the Team
+            </p>
+            <h2 class="mt-3 font-heading text-3xl sm:text-4xl lg:text-[2.55rem] font-semibold tracking-tight leading-[1.16]">
+              Principal Investigator &amp; laboratory researchers.
+            </h2>
+          </div>
+
+          <div id="people-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter lab members">
+            <button type="button" class="filter-pill active" data-role="all">All</button>
+            <button type="button" class="filter-pill" data-role="current">Current Members</button>
+            <button type="button" class="filter-pill" data-role="previous">Previous Students</button>
+          </div>
+        </div>
+
+        <!-- Principal Investigator Profile -->
+        <article id="pi-spotlight" class="scroll-3d lab-card mt-12 rounded-xl p-7 sm:p-9 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-3 flex justify-center md:justify-start">
+            <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-xl bg-slate-100 dark:bg-[#06131d] border hairline-border flex flex-col items-center justify-center text-center">
+              <span class="font-heading text-4xl font-semibold text-slate-800 dark:text-slate-100 tracking-tight">VS</span>
+              <span class="mt-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-700 dark:text-sky-400">PI · Ph.D.</span>
+            </div>
+          </div>
+          <div class="md:col-span-9">
+            <div class="flex flex-wrap items-baseline gap-3">
+              <h3 class="font-heading text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white">
+                Vijendra Sharma, Ph.D.
+              </h3>
+              <span class="font-mono text-xs uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                Principal Investigator
+              </span>
+            </div>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+              Assistant Professor, Department of Biomedical Sciences, University of Windsor
+            </p>
+            <p class="mt-4 text-[15px] leading-[1.78] text-slate-600 dark:text-slate-300">
+              Dr. Vijendra Sharma directs the SharmaV Lab, investigating translation regulation, learning and memory, synaptic plasticity, and Alzheimer’s disease. Mentoring and training future neuroscientists is a top priority of the lab, welcoming postdoctoral fellows, graduate students, and undergraduates.
+            </p>
+            <div class="mt-5 flex flex-wrap items-center gap-2.5 text-xs font-mono">
+              <button
+                type="button"
+                data-copy-text="vijendra.sharma@uwindsor.ca"
+                data-copy-label="Email vijendra.sharma@uwindsor.ca copied"
+                class="px-3 py-1.5 rounded-lg border hairline-border hover:border-sky-400/50 text-slate-700 dark:text-slate-200 transition"
+              >
+                vijendra.sharma@uwindsor.ca
+              </button>
+              <a
+                href="tel:+15192533000,2758"
+                class="px-3 py-1.5 rounded-lg border hairline-border hover:border-sky-400/50 text-slate-700 dark:text-slate-200 transition"
+              >
+                +1 (519) 253-3000 Ext: 2758
+              </a>
+              <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">
+                Office: Room 306 · Lab: Room 304, Biology Building
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Team Grid -->
+        <div id="people-grid" class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         05 / CONTACT & CAMPUS NAVIGATION
+         ====================================================================== -->
+    <section id="contact" class="lab-band lab-band-elevated py-24 sm:py-32 lg:py-36 px-5 sm:px-8">
+      <div class="lab-section-frame max-w-[1160px] mx-auto px-2 sm:px-6">
+        <div class="scroll-3d grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12 border-b hairline-border">
+          <div class="lg:col-span-7">
+            <p class="font-mono text-xs uppercase tracking-[0.22em] text-cyan-700 dark:text-sky-400">
+              05 / Location &amp; Contact
+            </p>
+            <h2 class="mt-3 font-heading text-3xl sm:text-4xl lg:text-[2.55rem] font-semibold tracking-tight leading-[1.16]">
+              Visit the Biology Building or connect with SharmaV Lab.
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-[15px] sm:text-base leading-[1.78] text-slate-600 dark:text-slate-300">
+              The SharmaV Lab is part of the Department of Biomedical Sciences on the 3rd floor of the Biology Building (Office: Room 306; Lab: Room 304) at the University of Windsor.
+            </p>
+          </div>
+        </div>
+
+        <!-- Upgraded Google Maps Navigation Card -->
+        <div class="scroll-3d lab-card mt-12 rounded-2xl overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Left: Exact Updated Address, Navigation Actions & Direct Contact -->
+            <div class="lg:col-span-5 p-7 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r hairline-border">
+              <div class="space-y-6">
+                <div>
+                  <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-700 dark:text-sky-400">
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                    <span>Campus Laboratory · 3rd Floor</span>
+                  </div>
+                  <h3 class="mt-2 font-heading text-2xl font-semibold text-slate-900 dark:text-white">
+                    Department of Biomedical Sciences
+                  </h3>
+                  <address class="mt-2 not-italic text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
+                    Department of Biomedical Sciences<br />
+                    University of Windsor<br />
+                    401 Sunset Avenue,<br />
+                    Office: Room 306, Biology Building<br />
+                    Windsor, Ontario, N9B 3P4
+                  </address>
+                  <p class="mt-2 font-mono text-xs text-slate-500 dark:text-slate-400">
+                    Lab: Room 304 · 3rd Floor, Biology Building
+                  </p>
+                </div>
+
+                <!-- Primary Google Maps Navigation Controls -->
+                <div class="flex flex-wrap gap-2.5">
+                  <a
+                    href="https://www.google.com/maps/dir/?api=1&destination=Biology+Building,+401+Sunset+Avenue,+Windsor,+Ontario,+N9B+3P4,+Canada&destination_place_id=ChIJOcRoF3ctO4gRkNKu462OD2Q"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-700 hover:bg-cyan-600 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 font-semibold text-xs sm:text-sm transition shadow-sm"
+                  >
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                    </svg>
+                    <span>Google Maps Directions</span>
+                  </a>
+
+                  <a
+                    href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJOcRoF3ctO4gRkNKu462OD2Q"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border hairline-border hover:border-sky-400/50 text-slate-700 dark:text-slate-200 font-medium text-xs sm:text-sm transition"
+                  >
+                    <span>View Building</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    data-copy-text="Department of Biomedical Sciences, University of Windsor, 401 Sunset Avenue, Office: Room 306, Biology Building, Windsor, Ontario, N9B 3P4"
+                    data-copy-label="Lab address copied"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border hairline-border hover:border-amber-400/50 text-slate-700 dark:text-slate-200 font-mono text-xs transition"
+                  >
+                    Copy Address
+                  </button>
+                </div>
+
+                <!-- Direct Campus & Lab Details -->
+                <div class="pt-5 border-t hairline-border space-y-3 text-sm">
+                  <div class="flex items-start justify-between gap-4">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Email</span>
+                    <button
+                      type="button"
+                      data-copy-text="vijendra.sharma@uwindsor.ca"
+                      data-copy-label="Email vijendra.sharma@uwindsor.ca copied"
+                      class="font-mono text-xs text-cyan-700 dark:text-sky-300 hover:underline text-right"
+                    >
+                      vijendra.sharma@uwindsor.ca
+                    </button>
+                  </div>
+                  <div class="flex items-start justify-between gap-4">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Telephone</span>
+                    <a href="tel:+15192533000,2758" class="font-mono text-xs text-slate-700 dark:text-slate-200 hover:underline">+1 (519) 253-3000 Ext: 2758</a>
+                  </div>
+                  <div class="flex items-start justify-between gap-4">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Office / Lab</span>
+                    <span class="text-xs text-slate-600 dark:text-slate-300 text-right">Room 306 (Office) · Room 304 (Lab)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Prospective Trainees Note -->
+              <div class="mt-6 pt-5 border-t hairline-border flex items-center justify-between gap-3">
+                <span class="text-xs text-slate-500 dark:text-slate-400">Postdocs, Ph.D., M.Sc. &amp; Undergraduates</span>
+                <button
+                  type="button"
+                  data-open-join="true"
+                  class="text-xs font-mono uppercase tracking-wider text-amber-700 dark:text-amber-400 hover:underline"
+                >
+                  How to Apply
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Embedded Interactive Google Map -->
+            <div class="lg:col-span-7 relative min-h-[340px] sm:min-h-[420px] bg-slate-200 dark:bg-[#06141f]">
+              <iframe
+                id="campus-google-map"
+                title="Google Map of Biology Building, Department of Biomedical Sciences, University of Windsor, 401 Sunset Avenue, Windsor, Ontario"
+                src="https://maps.google.com/maps?q=Biology+Building,+University+of+Windsor,+401+Sunset+Avenue,+Windsor,+ON+N9B+3P4,+Canada&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="map-iframe map-dark-filter"
+              ></iframe>
+
+              <!-- Map Palette Toggle Button (visible only in Dark Mode) -->
+              <button
+                id="map-style-toggle"
+                type="button"
+                class="absolute top-3 right-3 z-10 px-3 py-1.5 rounded-lg bg-[#061824]/88 hover:bg-[#092436] text-sky-100 border border-sky-300/25 backdrop-blur-md text-[11px] font-mono transition shadow-lg"
+              >
+                Standard Map Colors
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Inquiry Form -->
+        <div class="scroll-3d mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-4 space-y-3">
+            <h3 class="font-heading text-2xl font-semibold text-slate-900 dark:text-white">
+              Send an inquiry
+            </h3>
+            <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              For research collaborations, course questions, or prospective trainee inquiries, send a message here or email <span class="font-mono text-xs text-cyan-700 dark:text-sky-300">vijendra.sharma@uwindsor.ca</span> directly.
+            </p>
+            <p class="text-xs font-mono text-slate-500 dark:text-slate-400 pt-2">
+              Prospective trainees: please prepare your CV, letter of interest, and transcripts.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8">
+            <form id="contact-form" class="lab-card rounded-2xl p-6 sm:p-8 space-y-5" novalidate>
+              <!-- Honeypot field to reduce basic spam bots -->
+              <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="contact-name" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                    Full Name *
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    maxlength="120"
+                    placeholder="Your name"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border hairline-border text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition"
+                  />
+                </div>
+                <div>
+                  <label for="contact-email" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                    Email Address *
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    maxlength="160"
+                    placeholder="name@uwindsor.ca"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border hairline-border text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-topic" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                  Topic
+                </label>
+                <select
+                  id="contact-topic"
+                  name="topic"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border hairline-border text-sm text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 transition"
+                >
+                  <option value="collaboration">Research Collaboration</option>
+                  <option value="graduate">Postdoc / Ph.D. / Master’s Application</option>
+                  <option value="undergrad">Undergraduate Research / Outstanding Scholars</option>
+                  <option value="courses">Course Inquiry (BIOL8008 / BIOM4500 / BIOM4540)</option>
+                  <option value="general">General Lab Inquiry</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="contact-message" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                  Message *
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="4"
+                  required
+                  maxlength="3000"
+                  placeholder="Write your message here..."
+                  class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900/70 border hairline-border text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition resize-y"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+                <p class="text-xs text-slate-500 dark:text-slate-400">
+                  Response time: 2–3 business days.
+                </p>
+                <button
+                  type="submit"
+                  class="px-6 py-3 rounded-xl bg-cyan-700 hover:bg-cyan-600 dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 font-semibold text-sm transition shadow-sm"
+                >
+                  Send Message
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         INSTITUTIONAL FOOTER
+         ====================================================================== -->
+    <footer class="dark-glass-footer relative z-10 px-5 sm:px-8 pt-16 pb-16">
+      <div class="max-w-[1160px] mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-10 border-b border-sky-300/15">
+          <div class="lg:col-span-5 space-y-4">
+            <div class="logo-slot w-56 flex items-center" data-variant="footer"></div>
+            <p class="text-sm leading-relaxed text-slate-400 max-w-sm">
+              Department of Biomedical Sciences · University of Windsor<br />
+              401 Sunset Avenue, Office: Room 306, Biology Building<br />
+              Windsor, Ontario, N9B 3P4
+            </p>
+            <div class="flex flex-wrap gap-3 text-xs font-mono text-sky-300/80 pt-1">
+              <a href="mailto:vijendra.sharma@uwindsor.ca" class="hover:text-white transition">vijendra.sharma@uwindsor.ca</a>
+              <span>·</span>
+              <a href="https://x.com/SharmaVLab" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">@SharmaVLab</a>
+              <span>·</span>
+              <a href="https://x.com/DrSharma_V" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">@DrSharma_V</a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-sky-300/85">
+              Land Acknowledgement
+            </h3>
+            <p class="mt-2.5 text-sm leading-[1.75] text-slate-400">
+              The University of Windsor sits on the traditional territory of the Three Fires Confederacy of First Nations, which includes the Ojibwa, the Odawa, and the Potawatomi. We respect the longstanding relationships with First Nations people in this place in the 100-mile Windsor-Essex peninsula and the straits — les détroits — of Detroit.
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
+          <p>© <span id="footer-year">2026</span> SharmaV Lab (SharmaLαβ) · Department of Biomedical Sciences, University of Windsor. All rights reserved.</p>
+          <p class="font-mono text-[11px] text-slate-500">Office: Room 306 · Lab: Room 304 · Biology Building</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       DETAIL MODAL (Research Pillars & Courses / Protocols)
+       ======================================================================== -->
+  <div id="detail-modal" class="fixed inset-0 z-[80] hidden modal-backdrop p-4 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#081724] border hairline-border shadow-2xl p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4 pb-5 border-b hairline-border">
+        <div>
+          <p id="detail-modal-tag" class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-sky-400"></p>
+          <h3 id="detail-modal-title" class="mt-1.5 font-heading text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white"></h3>
+        </div>
+        <button id="detail-modal-close" type="button" aria-label="Close modal" class="w-9 h-9 rounded-full flex items-center justify-center bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 text-slate-700 dark:text-slate-200 transition shrink-0">
+          ✕
+        </button>
+      </div>
+      <div id="detail-modal-body" class="mt-6 space-y-5 text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JOIN SHARMAV LAB MODAL (Open Positions & Quick Interest Form)
+       ======================================================================== -->
+  <div id="join-modal" class="fixed inset-0 z-[80] hidden modal-backdrop p-4 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="join-modal-title">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#081724] border hairline-border shadow-2xl p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4 pb-5 border-b hairline-border">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-amber-600 dark:text-amber-400">Mentoring &amp; Training</p>
+          <h3 id="join-modal-title" class="mt-1.5 font-heading text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white">
+            Join the SharmaV Lab
+          </h3>
+        </div>
+        <button id="join-modal-close" type="button" aria-label="Close modal" class="w-9 h-9 rounded-full flex items-center justify-center bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 text-slate-700 dark:text-slate-200 transition shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <p class="mt-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+        Mentoring and training future neuroscientists is a top priority of the Sharma Lab. To discuss ongoing projects and opportunities, please submit your <strong class="font-semibold text-slate-900 dark:text-white">CV, letter of interest, and transcripts</strong> to <a href="mailto:vijendra.sharma@uwindsor.ca" class="font-mono text-xs text-cyan-700 dark:text-sky-300 underline">vijendra.sharma@uwindsor.ca</a> or send an introductory note below.
+      </p>
+
+      <div id="open-positions-list" class="mt-5 space-y-3.5"></div>
+
+      <form id="join-form" class="mt-7 pt-6 border-t hairline-border space-y-4" novalidate>
+        <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+        <h4 class="font-heading text-lg font-semibold text-slate-900 dark:text-white">Express Interest</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input
+            id="join-name"
+            type="text"
+            required
+            maxlength="120"
+            placeholder="Your Full Name *"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border hairline-border text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-amber-500"
+          />
+          <input
+            id="join-email"
+            type="email"
+            required
+            maxlength="160"
+            placeholder="Email Address *"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border hairline-border text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-amber-500"
+          />
+        </div>
+        <select
+          id="join-role"
+          class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border hairline-border text-sm text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
+        >
+          <option value="Postdoctoral Researcher">Postdoctoral Researcher</option>
+          <option value="Ph.D. Student — Biomedical Sciences">Ph.D. Student — Biomedical Sciences</option>
+          <option value="Master’s (M.Sc.) Student">Master’s (M.Sc.) Student</option>
+          <option value="Undergraduate Researcher / Outstanding Scholars">Undergraduate Researcher / Outstanding Scholars</option>
+        </select>
+        <textarea
+          id="join-note"
+          rows="3"
+          required
+          maxlength="2500"
+          placeholder="Briefly describe your research background, techniques experience, and interest in mRNA translation, memory, or neurodegeneration..."
+          class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border hairline-border text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-amber-500"
+        ></textarea>
+        <div class="flex justify-end">
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm transition shadow-md"
+          >
+            Submit Expression of Interest
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       APPLICATION SCRIPT
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. VERIFIED SHARMAV LAB DATA (Sourced directly from Lab Website.docx)
+         ====================================================================== */
+      const RESEARCH_PILLARS = [
+        {
+          id: 'res-translation',
+          code: 'THEME 01',
+          title: 'Cell-Type-Specific mRNA Translation & the ISR',
+          summary: 'Dissecting how phosphorylation of eIF2α (p-eIF2α), the integrated stress response (ISR), ATF4, and mTORC1/4E-BP2 control protein synthesis across excitatory neurons, somatostatin and parvalbumin interneurons, and hippocampal astrocytes.',
+          methods: ['eIF2α / ISR Genetics', 'Astrocyte & Interneuron Targeting', 'Biochemical Proteostasis'],
+          lead: 'Translation Regulation',
+          activeProjects: [
+            'Regulation of hippocampal-dependent long-term memory via translational control in astrocytes',
+            'Cell-type-specific roles of eIF2α phosphorylation in excitatory and somatostatin inhibitory neurons',
+            'Dissecting ISR downstream target ATF4 in long-term memory repression'
+          ],
+          equipment: 'Molecular genetics, cell-type-specific viral & conditional mouse models, biochemical translation profiling'
+        },
+        {
+          id: 'res-memory',
+          code: 'THEME 02',
+          title: 'Learning, Memory Consolidation & Synaptic Plasticity',
+          summary: 'Examining how de novo protein synthesis and autonomous translational mechanisms gate long-term potentiation (LTP), spatial and contextual memory consolidation, trace fear conditioning, and cortical taste learning.',
+          methods: ['Behavioral Neuroscience', 'Electrophysiology (LTP)', 'Trace & Contextual Conditioning'],
+          lead: 'Learning & Memory',
+          activeProjects: [
+            'Astrocytic translational upregulation and persistent hippocampal synaptic plasticity',
+            'Dopamine D1R-driven miR-182 / QR2 signaling in CA1 interneurons during novel memory formation',
+            'Insular cortex PERK signaling and associative taste learning plasticity'
+          ],
+          equipment: 'Hippocampal slice electrophysiology, trace & contextual fear conditioning chambers, taste learning assays'
+        },
+        {
+          id: 'res-alzheimers',
+          code: 'THEME 03',
+          title: 'Alzheimer’s Disease & Age-Related Metabolic Stress',
+          summary: 'Identifying eIF2α kinases and metabolic stress pathways—including PERK and quinone reductase 2 (QR2)—that drive age-related cognitive decline and neurotoxicity in Alzheimer’s disease, and testing targeted small-molecule inhibitors.',
+          methods: ['QR2 Inhibitors (QR2i)', 'PERK Modulation', 'Alzheimer’s Mouse Models'],
+          lead: 'Neurodegeneration & Therapeutics',
+          activeProjects: [
+            'Identification of cell-type-specific dysregulated mRNA translation in Alzheimer’s disease (WE-SPARK funded)',
+            'Chronic QR2 inhibition to reduce metabolic burden and reverse Alzheimer’s disease phenotypes',
+            'Local CA1 PERK inhibition to restore neuronal excitability and memory in aging'
+          ],
+          equipment: 'Pharmacological intervention assays, oxidative stress & redox biochemistry, cognitive behavioral testing'
+        },
+        {
+          id: 'res-disorders',
+          code: 'THEME 04',
+          title: 'Neurodevelopmental & Seizure Disorders',
+          summary: 'Investigating how aberrant mTORC1/4E-BP2 and ISR translation pathways in distinct neuronal populations contribute to autism spectrum disorder (Fragile X syndrome), epileptogenesis, and mood disorders.',
+          methods: ['Fragile X Syndrome Models', 'Seizure Threshold Assays', 'mTORC1 / 4E-BP2 Signaling'],
+          lead: 'Brain Disorders',
+          activeProjects: [
+            'Excitatory neuron-specific suppression of the ISR and p-eIF2α restoration in Fragile X syndrome',
+            '4E-BP2-dependent translation in parvalbumin inhibitory neurons controlling epileptic seizure threshold',
+            'Cerebellar Purkinje cell translational control and spatial memory'
+          ],
+          equipment: 'Cell-type-specific transgenic models, electrophysiological seizure & excitability recordings, behavioral phenotyping'
+        }
+      ];
+
+      const PUBLICATIONS = [
+        {
+          id: 'pub-2025-tins',
+          year: 2025,
+          featured: true,
+          topics: ['translation', 'disorders'],
+          topicLabel: 'mRNA Translation & ISR',
+          title: 'The integrated stress response in the brain: cell type-specific functions in health and neurological disorders',
+          authors: 'Ho-Tieng D, Sharma V, Sonenberg N, Gkogkas CG, Khoutorsky A.',
+          venue: 'Trends in Neurosciences, 2025 Oct;48(10):808-821 (Epub 2025 Sep 2)',
+          doi: '10.1016/j.tins.2025.08.002',
+          pmid: '40903367',
+          abstract: 'Review examining cell-type-specific functions of the integrated stress response (ISR) across brain circuits in healthy cognition and neurological disorders.'
+        },
+        {
+          id: 'pub-2025-jeb',
+          year: 2025,
+          featured: true,
+          topics: ['disorders'],
+          topicLabel: 'Transcriptomics & Evolution',
+          title: 'Experimental evolution-induced transcriptome and phenotype responses of Drosophila melanogaster to novel thermal environments',
+          authors: 'Dayal Aggarwal D, Mishra P, Patel Y, Singh M, Sharma V, Korol AB, Michalak P.',
+          venue: 'Journal of Experimental Biology, 2025 Oct 1;228(19):jeb251365 (Epub 2025 Oct 10)',
+          doi: '10.1242/jeb.251365',
+          pmid: '41058312',
+          abstract: 'Investigates transcriptome-wide and phenotypic adaptations induced by experimental evolution of Drosophila melanogaster under novel thermal selection regimes.'
+        },
+        {
+          id: 'pub-2024-pnas-atf4',
+          year: 2024,
+          featured: true,
+          topics: ['translation', 'memory'],
+          topicLabel: 'mRNA Translation & ISR',
+          title: 'The ISR downstream target ATF4 represses long-term memory in a cell type-specific manner',
+          authors: 'Mahmood N, Choi JH, Wu PY, Dooling SW, Watkins TA, Huang Z, Lipman J, Zhao H, Yang A, Silversmith J, Inglebert Y, Koumenis C, Sharma V, Lacaille JC, Sossin WS, Khoutorsky A, McKinney RA, Costa-Mattioli M, Sonenberg N.',
+          venue: 'Proc Natl Acad Sci U S A, 2024 Jul 30;121(31):e2407472121 (Epub 2024 Jul 24)',
+          doi: '10.1073/pnas.2407472121',
+          pmid: '39047038',
+          abstract: 'Demonstrates that the integrated stress response effector ATF4 acts in a cell-type-specific manner to repress long-term memory consolidation.'
+        },
+        {
+          id: 'pub-2024-heliyon',
+          year: 2024,
+          featured: true,
+          topics: ['disorders'],
+          topicLabel: 'Molecular Biology',
+          title: 'Decoding the connection between lncRNA and obesity: Perspective from humans and Drosophila',
+          authors: 'Dayal Aggarwal D, Mishra P, Yadav G, Mitra S, Patel Y, Singh M, Sahu RK, Sharma V.',
+          venue: 'Heliyon, 2024 Jul 28;10(15):e35327',
+          doi: '10.1016/j.heliyon.2024.e35327',
+          pmid: '39166041',
+          abstract: 'Comparative perspective on long non-coding RNA (lncRNA) regulatory mechanisms linked to metabolic homeostasis and obesity across humans and Drosophila.'
+        },
+        {
+          id: 'pub-2023-pnas-astrocytes',
+          year: 2023,
+          featured: true,
+          topics: ['translation', 'memory'],
+          topicLabel: 'Memory & Plasticity',
+          title: 'mRNA translation in astrocytes controls hippocampal long-term synaptic plasticity and memory',
+          authors: 'Sharma V.*, Oliveira M., Sood R., Khlaifia A., Lou D., Hooshmandi M., Hung TY., Mahmood N., Reeves M., Ho-Tieng D., Cohen N., Cheng P., Rahim MM., Prager-Khoutorsky M., Kaufman RJ., Rosenblum K., Lacaille JC.*, Khoutorsky A.*, Klann E.*, Sonenberg N.* (*corresponding author)',
+          venue: 'Proc Natl Acad Sci U S A, 2023 Dec 5;120(49):e2308671120',
+          doi: '10.1073/pnas.2308671120',
+          pmid: '38015848',
+          abstract: 'Contextual fear learning, which induces long-term potentiation (LTP) in the hippocampus, reduces eIF2α phosphorylation and increases general protein synthesis in hippocampal astrocytes. Genetic reduction of eIF2α phosphorylation in hippocampal astrocytes increased astrocytic protein synthesis, facilitated long-lasting synaptic plasticity, and enhanced contextual and spatial long-term memory—demonstrating that translational upregulation in astrocytes alone promotes persistent synaptic plasticity and memory.'
+        },
+        {
+          id: 'pub-2023-jci-qr2',
+          year: 2023,
+          featured: true,
+          topics: ['alzheimers', 'memory'],
+          topicLabel: 'Alzheimer’s & Aging',
+          title: 'Specific quinone reductase 2 inhibitors reduce metabolic burden and reverse Alzheimer’s disease phenotype in mice',
+          authors: 'Gould NL., Scherer GR., Carvalho S., Shurrush K., Kayyal H., Edry E., Elkobi A., David O., Foqara M., Thakar D., Pavesi T., Sharma V., Walker M., Maitland M., Dym O., Albeck S., Peleg Y., Germain N., Babaev I., Sharir H., Lalzar M., Shklyar B., Hazut N., Khamaisy M., Lévesque M., Lajoie G., Avoli M., Amitai G., Lefker B., Subramanyam C., Shilton B., Barr H., Rosenblum K.',
+          venue: 'Journal of Clinical Investigation, 2023',
+          doi: '10.1172/JCI162120',
+          url: 'https://jci.org/articles/view/162120/pdf',
+          abstract: 'Identifies a brain pathway in which quinone reductase 2 (QR2) acts as a metabolic buffer and removable memory constraint within neurons and becomes overexpressed with age. Chronic inhibition using newly developed specific QR2 inhibitors (QR2is) reduced biological-age-related metabolic stress, mitigated cognitive decline, and reversed the Alzheimer’s disease phenotype in mice.'
+        },
+        {
+          id: 'pub-2023-neuron-fxs',
+          year: 2023,
+          featured: true,
+          topics: ['translation', 'disorders'],
+          topicLabel: 'Disorders & Methods',
+          title: 'Excitatory neuron-specific suppression of the integrated stress response contributes to autism-related phenotypes in fragile X syndrome',
+          authors: 'Hooshmandi M, Sharma V, Thörn Perez C, Sood R, Krimbacher K, Wong C, Lister KC, Ureña Guzmán A, Bartley TD, Rocha C, Maussion G, Nadler E, Roque PM, Gantois I, Popic J, Lévesque M, Kaufman RJ, Avoli M, Sanz E, Nader K, Hagerman RJ, Durcan TM, Costa-Mattioli M, Prager-Khoutorsky M, Lacaille JC, Martinez-Cerdeno V, Gibson JR, Huber KM, Sonenberg N, Gkogkas CG, Khoutorsky A.',
+          venue: 'Neuron, 2023 Jul 13: S0896-6273(23)00476-2',
+          doi: '10.1016/j.neuron.2023.06.017',
+          pmid: '37473758',
+          abstract: 'Investigates the integrated stress response (ISR) pathway in a mouse model of Fragile X syndrome (FXS). Shows that p-eIF2α is selectively suppressed in excitatory (but not inhibitory) neurons via mTORC1 activation. Selectively restoring p-eIF2α in excitatory neurons normalizes protein synthesis and rescues autism-like behaviors.'
+        },
+        {
+          id: 'pub-2023-jci-anesthesia',
+          year: 2023,
+          featured: false,
+          topics: ['memory', 'disorders'],
+          topicLabel: 'Memory & Plasticity',
+          title: 'Parvalbumin interneuron loss mediates repeated anesthesia-induced memory deficits in mice',
+          authors: 'Roque PS, Thörn Perez C, Hooshmandi M, Wong C, Eslamizade MJ, Heshmati S, Brown N, Sharma V, Lister KC, Goyon VM, Neagu-Lund LE, Shen C, Daccache N, Sato H, Sato T, Mogil JS, Nader K, Gkogkas CG, Iordanova MD, Prager-Khoutorsky M, McBride HM, Lacaille JC, Wykes L, Schricker T, Khoutorsky A.',
+          venue: 'Journal of Clinical Investigation, 2023;133(2):e159344',
+          pmid: '36394958',
+          abstract: 'Demonstrates that loss of parvalbumin-expressing interneurons mediates long-lasting memory impairments following repeated anesthesia exposure in mice.'
+        },
+        {
+          id: 'pub-2021-pnas-4ebp2',
+          year: 2021,
+          featured: true,
+          topics: ['translation', 'disorders'],
+          topicLabel: 'Disorders & Methods',
+          title: '4E-BP2-dependent translation in parvalbumin neurons controls epileptic seizure threshold',
+          authors: 'Sharma V.*, Sood R., Lou D., Hung TY., Lévesque M., Han Y., Levett J., Wang P., Murthy S., Tansley S., Wang S., Tahmasebi S., Rosenblum K., Avoli M., Lacaille JC., Sonenberg N.*, Khoutorsky A.* (*corresponding author)',
+          venue: 'Proc Natl Acad Sci U S A, 2021 Apr 13;118(15):e2025522118',
+          pmid: '33876772',
+          abstract: 'Deleting the mTORC1 downstream translational repressor 4E-BP2—but not 4E-BP1—promotes epileptogenesis. Cell-type-specific deletion reveals that upregulation of mTORC1/eIF4E signaling in parvalbumin inhibitory neurons is sufficient to lower seizure threshold, pinpointing parvalbumin interneurons as a key vulnerable population in mTORC1-driven epilepsy.'
+        },
+        {
+          id: 'pub-2021-cellrep',
+          year: 2021,
+          featured: false,
+          topics: ['translation', 'memory'],
+          topicLabel: 'mRNA Translation & ISR',
+          title: '4E-BP2-dependent translation in cerebellar Purkinje cells controls spatial memory but not autistic behaviors',
+          authors: 'Hooshmandi M., Truong VT., Fields E., Thomas RE., Wong C., Sharma V., Gantois I., Roque PS., Chalkiadaki K., Wu N., Chakraborty A., Tahmasebi S., Prager-Khoutorsky M., Sonenberg N., Suvrathan A., Watt AJ., Gkogkas CG., Khoutorsky A.',
+          venue: 'Cell Reports, 2021 Apr 27;35:109036',
+          pmid: '33910008',
+          abstract: 'Shows that 4E-BP2-mediated translational control specifically within cerebellar Purkinje cells regulates spatial memory without inducing autism-like behavioral phenotypes.'
+        },
+        {
+          id: 'pub-2020-nature-eif2a',
+          year: 2020,
+          featured: true,
+          topics: ['translation', 'memory'],
+          topicLabel: 'mRNA Translation & ISR',
+          title: 'eIF2α pathway controls memory consolidation via excitatory and somatostatin inhibitory neurons',
+          authors: 'Sharma V.*, Sood R., Khlaifia A., Eslamizade MJ., Hung T., Lou D., Asgarihafshejani A., Lalzar M., Kiniry SJ., Stokes MP., Cohen N., Nelson AJ., Abell K., Possemato AP., Gal-Ben-Ari S., Truong VT., Wang P., Yiannakas A., Saffarzadeh F., Cuello AC., Nader K., Kaufman RJ., Costa-Mattioli M., Baranov PV., Quintana A., Sanz E., Khoutorsky A., Lacaille JC., Rosenblum K.*, Sonenberg N.* (*co-corresponding author)',
+          venue: 'Nature, 2020 Oct;586(7829):412-416',
+          pmid: '33029011',
+          abstract: 'Using molecular genetics to dissect how the integrated stress response gates cognition, this study reveals that learning reduces eIF2α phosphorylation within hippocampal excitatory neurons and somatostatin-expressing inhibitory neurons (but not parvalbumin interneurons). Ablating p-eIF2α in either population increases general mRNA translation, bolsters synaptic plasticity, and enhances long-term memory via autonomous cell-type-specific mechanisms.'
+        },
+        {
+          id: 'pub-2020-jneuro-qr2',
+          year: 2020,
+          featured: true,
+          topics: ['memory', 'alzheimers'],
+          topicLabel: 'Alzheimer’s & Aging',
+          title: 'Dopamine dependent QR2 pathway activation in CA1 interneurons enhances memory formation',
+          authors: 'Gould NL., Sharma V., Hleihil M., Kolatt Chandran S., David O., Edry E., Rosenblum K.',
+          venue: 'The Journal of Neuroscience, 2020 Nov 4;40(45):8698-8714',
+          pmid: '33046554',
+          abstract: 'Describes a dopamine D1R- and miRNA-182-driven redox pathway in hippocampal CA1 interneurons that suppresses quinone reductase 2 (QR2) to promote memory consolidation. In aged mice, chronic underactivity of this pathway leads to QR2 overexpression, oxidative stress, and Kv2.1 oligomerization—identifying a target for combating age-related cognitive decline.'
+        },
+        {
+          id: 'pub-2019-jneuro-insula',
+          year: 2019,
+          featured: false,
+          topics: ['memory'],
+          topicLabel: 'Memory & Plasticity',
+          title: 'Activity of insula to basolateral amygdala projecting neurons is necessary and sufficient for taste valence representation',
+          authors: 'Kayyal H., Yiannakas A., Kolatt Chandran S., Khamaisy M., Sharma V., Rosenblum K.',
+          venue: 'The Journal of Neuroscience, 2019 Nov 20;39(47):9369-9382',
+          pmid: '31597726',
+          abstract: 'Establishes that neurons projecting from the anterior insular cortex to the basolateral amygdala are both necessary and sufficient for encoding taste valence.'
+        },
+        {
+          id: 'pub-2018-jneuro-perk',
+          year: 2018,
+          featured: true,
+          topics: ['translation', 'alzheimers', 'memory'],
+          topicLabel: 'Alzheimer’s & Aging',
+          title: 'Local inhibition of PERK enhances memory and reverses age-related deterioration of cognitive and neuronal properties',
+          authors: 'Sharma V.†, Ounallah-Saad H.†, Chakraborty D.†, Hleihel M., Sood R., Barrera I., Edry E., Kolatt Chandran S., Ben Tabou de Leon S., Kaphzan H., Rosenblum K. (†co-first author)',
+          venue: 'The Journal of Neuroscience, 2018 Jan 17;38(3):648-658',
+          pmid: '29196323',
+          abstract: 'Decreasing the expression or enzymatic activity of the eIF2α kinase PERK specifically in the hippocampal CA1 region enhances neuronal excitability and cognitive function in young adult mice and reverses age-related declines in neuronal activity and memory in older mice.'
+        },
+        {
+          id: 'pub-2018-bioprotocol',
+          year: 2018,
+          featured: true,
+          topics: ['memory', 'disorders'],
+          topicLabel: 'Disorders & Methods',
+          title: 'Trace Fear Conditioning: Procedure for Assessing Complex Hippocampal Function in Mice',
+          authors: 'Sharma V.*, Cohen N., Sood R., Ounallah-Saad H., Gal-Ben-Ari S., Rosenblum K. (*corresponding author)',
+          venue: 'Bio-protocol, 2018 Aug 20;8(16):e2475',
+          pmid: '34395771',
+          abstract: 'Detailed standardized trace fear conditioning (TFC) protocol using five tone-shock pairings separated by a 20-second trace interval, followed by 24-hour contextual and 48-hour dark-chamber freezing assessments to evaluate complex hippocampal-dependent learning and memory in genetic and pharmacological studies.'
+        },
+        {
+          id: 'pub-2018-natcomm',
+          year: 2018,
+          featured: false,
+          topics: ['translation', 'disorders'],
+          topicLabel: 'mRNA Translation & ISR',
+          title: 'Translational control of depression via phosphorylation of eukaryotic translation initiation factor 4E',
+          authors: 'Aguilar-Valles A., Haji N., De Gregorio D., Matta-Camacho E., Eslamizade MJ., Popic J., Sharma V., Cao R., Rummel C., Tanti A., Wiebe S., Nunez N., Comai S., Nadon R., Luheshi G., Mechawar N., Turecki G., Lacaille JC., Gobbi G., Sonenberg N.',
+          venue: 'Nature Communications, 2018 Jun 25;9(1):2459',
+          pmid: '29941989',
+          abstract: 'Demonstrates how phosphorylation of translation initiation factor eIF4E modulates serotonergic signaling and depression-related behaviors.'
+        },
+        {
+          id: 'pub-2017-natmed',
+          year: 2017,
+          featured: false,
+          topics: ['translation', 'disorders'],
+          topicLabel: 'Disorders & Methods',
+          title: 'Metformin ameliorates core deficits in a mouse model of fragile X syndrome',
+          authors: 'Gantois I., Khoutorsky A., Popic J., Aguilar-Valles A., Freemantle E., Cao R., Sharma V., Pooters T., Nagpal A., Skalecka A., Truong VT., Wiebe S., Groves IA., Jafarnejad SM., Chapat C., McCullagh EA., Gamache K., Nader K., Lacaille JC., Gkogkas CG., Sonenberg N.',
+          venue: 'Nature Medicine, 2017 Jun;23(6):674-677',
+          pmid: '28504725',
+          abstract: 'Shows that metformin corrects aberrant ERK/eIF4E translational signaling and ameliorates core behavioral and synaptic deficits in a Fragile X syndrome mouse model.'
+        },
+        {
+          id: 'pub-2015-cdd',
+          year: 2015,
+          featured: false,
+          topics: ['memory'],
+          topicLabel: 'Memory & Plasticity',
+          title: 'Reduced SNAP-25 increases PSD-95 mobility and impairs spine morphogenesis',
+          authors: 'Fossati G., Morini R., Corradini I., Antonucci F., Trepte P., Edry E., Sharma V., Papale A., Pozzi D., Defilippi P., Meier JC., Brambilla R., Turco E., Rosenblum K., Wanker EE., Ziv NE., Menna E., Matteoli M.',
+          venue: 'Cell Death and Differentiation, 2015 Sep;22(9):1425-36',
+          pmid: '25678324',
+          abstract: 'Characterizes how reduced levels of the SNARE protein SNAP-25 increase PSD-95 mobility and disrupt dendritic spine maturation.'
+        },
+        {
+          id: 'pub-2015-jneuro-qr2cortex',
+          year: 2015,
+          featured: false,
+          topics: ['memory', 'alzheimers'],
+          topicLabel: 'Memory & Plasticity',
+          title: 'Expression of quinone reductase-2 in the cortex is a muscarinic acetylcholine receptor-dependent memory consolidation constraint',
+          authors: 'Rappaport A., Jacob E., Sharma V., Inberg S., Elkobi A., Pasmanik-Chor M., Edry E., Rosenblum K.',
+          venue: 'The Journal of Neuroscience, 2015 Nov 25;35(47):15568-81',
+          pmid: '26609153',
+          abstract: 'Identifies cortical quinone reductase-2 (QR2) expression as a muscarinic acetylcholine receptor-dependent physiological constraint on taste memory consolidation.'
+        },
+        {
+          id: 'pub-2014-jneuro-perk',
+          year: 2014,
+          featured: true,
+          topics: ['translation', 'memory'],
+          topicLabel: 'mRNA Translation & ISR',
+          title: 'Genetic or pharmacological reduction of PERK enhances cortical dependent taste learning',
+          authors: 'Ounallah-Saad H.†, Sharma V.†, Edari E., Rosenblum K. (†co-first author)',
+          venue: 'The Journal of Neuroscience, 2014 Oct 29;34(44):14624-32',
+          pmid: '25355215',
+          abstract: 'Shows that PERK is the major kinase governing basal p-eIF2α levels in primary cortical neurons. Genetic or pharmacological reduction of PERK in the insular cortex lowers p-eIF2α and enhances novel taste learning, conditioned taste aversion, and behavioral extinction—establishing PERK as a cortical constraint on memory consolidation.'
+        },
+        {
+          id: 'pub-2014-jmn',
+          year: 2014,
+          featured: false,
+          topics: ['translation', 'memory'],
+          topicLabel: 'mRNA Translation & ISR',
+          title: 'Enhancing memory via knockdown of eIF2α kinase PERK',
+          authors: 'Sharma V., Ounallah-Saad H., Edari E., Rosenblum K.',
+          venue: 'Journal of Molecular Neuroscience, 2014 Aug;53 Suppl 53:1 (22nd ISFN Annual Meeting)',
+          pmid: '24619451',
+          abstract: 'Abstract presented at the 22nd Annual Meeting of the Israel Society for Neuroscience & 2nd Bi-national Italy-Israel Neuroscience Meeting.'
+        },
+        {
+          id: 'pub-2012-lm',
+          year: 2012,
+          featured: false,
+          topics: ['translation', 'memory'],
+          topicLabel: 'Memory & Plasticity',
+          title: 'Impaired associative taste learning and abnormal brain activation in kinase-defective eEF2K mice',
+          authors: 'Gildish I., Manor D., David O., Sharma V., Williams D., Agarwala U., Wang X., Proud CG., Rosenblum K.',
+          venue: 'Learning & Memory, 2012 Feb 24;19(3):116-25',
+          pmid: '22366775',
+          abstract: 'Demonstrates that loss of eukaryotic elongation factor 2 kinase (eEF2K) activity impairs associative taste learning and alters cortical-amygdala activation.'
+        }
+      ];
+
+      const RESOURCES = [
+        {
+          id: 'course-biom4540',
+          category: 'COURSE OFFERING · WINTER',
+          title: 'BIOM 4540 — Regenerative Neurobiology and Disease',
+          summary: 'Covers advances in regenerative medicine and the intersection between mental health and neurological diseases in detail. Ideal for students in psychology, neuroscience, pre-medical studies, and related fields.',
+          version: 'Undergraduate · Biomedical Sciences',
+          snippetTitle: 'Course Overview',
+          snippet: 'Course Code: BIOM 4540 (Winter Term)\nTitle: Regenerative Neurobiology and Disease\nDepartment: Biomedical Sciences, University of Windsor\nAudience: Psychology, neuroscience, pre-medical studies, and biomedical sciences students\nFocus: Advances in regenerative medicine, mental health, and neurological diseases.'
+        },
+        {
+          id: 'course-biom4500',
+          category: 'COURSE OFFERING · UNDERGRADUATE',
+          title: 'BIOM4500-1-R — Molecular Basis of Behaviour',
+          summary: 'Explores how molecular and cellular signaling pathways in the nervous system give rise to perception, learning, memory, and complex behavior.',
+          version: 'Undergraduate · Biomedical Sciences',
+          snippetTitle: 'Course Details',
+          snippet: 'Course Code: BIOM4500-1-R\nTitle: Molecular Basis of Behaviour\nInstructor: Vijendra Sharma, Ph.D.\nDepartment: Department of Biomedical Sciences, University of Windsor\nContact: vijendra.sharma@uwindsor.ca'
+        },
+        {
+          id: 'course-biol8008',
+          category: 'COURSE OFFERING · GRADUATE',
+          title: 'BIOL8008-27-R — Special Topic: Advanced Biomedical Research Methods',
+          summary: 'Graduate seminar and methods training focused on experimental design, molecular/cellular neuroscience techniques, and critical analysis of primary literature.',
+          version: 'Graduate · Department of Biomedical Sciences',
+          snippetTitle: 'Course Details',
+          snippet: 'Course Code: BIOL8008-27-R\nTitle: Special Topic: Advanced Biomedical Research Methods\nLevel: Graduate (M.Sc. / Ph.D.)\nDepartment: Department of Biomedical Sciences, University of Windsor\nContact: vijendra.sharma@uwindsor.ca'
+        },
+        {
+          id: 'rsc-tfc-protocol',
+          category: 'PUBLISHED PROTOCOL',
+          title: 'Trace Fear Conditioning Protocol (Bio-protocol)',
+          summary: 'Step-by-step experimental procedure for assessing complex hippocampal-dependent learning and memory in mice using a 20-second tone-shock trace interval (PMID: 34395771).',
+          version: 'Bio-protocol 2018; 8(16): e2475',
+          snippetTitle: 'Protocol Summary',
+          snippet: 'Reference: Sharma V*, Cohen N, Sood R, Ounallah-Saad H, Gal-Ben-Ari S, Rosenblum K.\nJournal: Bio-protocol. 2018 Aug 20;8(16):e2475 | PMID: 34395771\nDesign:\n  - Conditioning: 5 tone-shock pairings with a 20-second trace interval\n  - 24h Post-Conditioning: Contextual freezing assessment in conditioned chamber\n  - 48h Post-Conditioning: Trace cue freezing assessment in altered dark chamber'
+        }
+      ];
+
+      const PEOPLE = [
+        {
+          id: 'ppl-reeves',
+          name: 'Maya Reeves',
+          role: 'current',
+          roleLabel: 'Outstanding Scholars Program · Current Member',
+          initials: 'MR',
+          focus: 'Astrocytic translational control in hippocampal memory',
+          bio: 'Research project: Regulation of hippocampal-dependent long-term memory via translational control in astrocytes.'
+        },
+        {
+          id: 'ppl-pota',
+          name: 'Nevin Pota',
+          role: 'previous',
+          roleLabel: 'Research Assistant · Previous Student',
+          initials: 'NP',
+          focus: 'Cell-type-specific mRNA translation in plasticity',
+          bio: 'Research project: Identification of cell-type-specific mRNA translational control mechanisms in synaptic plasticity and memory formation.'
+        }
+      ];
+
+      const OPEN_POSITIONS = [
+        {
+          id: 'pos-postdoc',
+          title: 'Postdoctoral Researchers',
+          term: 'Open · Rolling Review',
+          desc: 'Investigate cell-type-specific mRNA translation control, synaptic plasticity, and therapeutic strategies in learning, memory, and Alzheimer’s disease.'
+        },
+        {
+          id: 'pos-phd',
+          title: 'Ph.D. Students — Department of Biomedical Sciences',
+          term: 'Open · Graduate Intake',
+          desc: 'Conduct doctoral research integrating behavioral neuroscience, electrophysiology, and molecular/biochemical methods.'
+        },
+        {
+          id: 'pos-msc',
+          title: 'Master’s (M.Sc.) Students',
+          term: 'Open · Graduate Intake',
+          desc: 'Hands-on graduate training in translational regulation, synaptic plasticity, and neurodegenerative disease models.'
+        },
+        {
+          id: 'pos-undergrad',
+          title: 'Undergraduate Researchers & Outstanding Scholars',
+          term: 'Academic Year / Summer',
+          desc: 'Motivated University of Windsor undergraduates interested in laboratory research and mentorship in molecular neuroscience.'
+        }
+      ];
+
+      /* ======================================================================
+         2. SHARED UTILITIES (XSS Escaping, BibTeX, Toasts, Clipboard)
+         ====================================================================== */
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function buildBibtex(pub) {
+        const firstAuthor = (pub.authors.split(',')[0] || 'sharma').replace(/[^a-zA-Z]/g, '').toLowerCase();
+        const keyWord = (pub.title.split(' ')[0] || 'paper').replace(/[^a-zA-Z]/g, '').toLowerCase();
+        const lines = [
+          `@article{${firstAuthor}${pub.year}${keyWord},`,
+          `  title={${pub.title}},`,
+          `  author={${pub.authors}},`,
+          `  journal={${pub.venue}},`,
+          `  year={${pub.year}}${pub.doi || pub.pmid ? ',' : ''}`
+        ];
+        if (pub.doi) lines.push(`  doi={${pub.doi}}${pub.pmid ? ',' : ''}`);
+        if (pub.pmid) lines.push(`  pmid={${pub.pmid}}`);
+        lines.push('}');
+        return lines.join('\n');
+      }
+
+      function showToast(message, tone = 'info') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        const borderTone =
+          tone === 'success'
+            ? 'border-emerald-400/40 text-emerald-100'
+            : tone === 'warn'
+            ? 'border-amber-400/45 text-amber-100'
+            : 'border-sky-300/35 text-sky-50';
+
+        toast.className = `pointer-events-auto max-w-xs sm:max-w-sm px-4 py-3 rounded-xl bg-[#071926]/95 backdrop-blur-xl border ${borderTone} shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all duration-300 translate-y-2 opacity-0`;
+        toast.textContent = message;
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('translate-y-2', 'opacity-0');
+          setTimeout(() => toast.remove(), 320);
+        }, 3200);
+      }
+
+      function copyToClipboard(text, successMsg = 'Copied to clipboard') {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(successMsg, 'success'),
+            () => fallbackCopy(text, successMsg)
+          );
+          return;
+        }
+        fallbackCopy(text, successMsg);
+      }
+
+      function fallbackCopy(text, successMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg, 'success');
+        } catch (err) {
+          showToast('Unable to copy automatically. Please copy manually.', 'warn');
+        }
+      }
+
+      /* ======================================================================
+         3. EXACT LOGO LOADER (Auto Black-BG Removal + Auto-Crop + SVG Fallback)
+         ====================================================================== */
+      let transparentLogoDataUrl = null;
+
+      function buildFallbackLogoSVG(variant) {
+        const isHeroOrFooter = variant === 'hero' || variant === 'footer';
+        const showSubtitle = isHeroOrFooter;
+        const heightClass = variant === 'navbar' ? 'h-8 sm:h-9 w-auto' : 'w-full h-auto max-w-[310px]';
+
+        return `
+          <svg class="${heightClass}" viewBox="0 0 360 ${showSubtitle ? '98' : '74'}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SharmaLαβ University of Windsor">
+            <defs>
+              <linearGradient id="brainGradA_${variant}" x1="10" y1="14" x2="72" y2="68" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#a3e635"/>
+                <stop offset="35%" stop-color="#06b6d4"/>
+                <stop offset="70%" stop-color="#8b5cf6"/>
+                <stop offset="100%" stop-color="#ec4899"/>
+              </linearGradient>
+              <linearGradient id="brainGradB_${variant}" x1="12" y1="54" x2="78" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fde047"/>
+                <stop offset="40%" stop-color="#ec4899"/>
+                <stop offset="78%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#3b82f6"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(4, ${showSubtitle ? '10' : '4'})">
+              <path d="M12 36 C8 20, 26 8, 46 12 C62 15, 70 28, 63 40 C57 50, 42 46, 36 56 C33 61, 38 66, 41 62" stroke="url(#brainGradA_${variant})" stroke-width="5.2" stroke-linecap="round" fill="none"/>
+              <path d="M10 38 C16 49, 34 44, 46 32 C56 22, 72 26, 70 40 C68 53, 50 52, 42 60" stroke="url(#brainGradB_${variant})" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <path d="M20 26 C28 16, 48 16, 56 24 C45 26, 33 38, 18 42" stroke="url(#brainGradA_${variant})" stroke-width="4.2" stroke-linecap="round" fill="none" opacity="0.92"/>
+            </g>
+            <text x="92" y="${showSubtitle ? '52' : '48'}" fill="#FFFFFF" font-family="Poppins, Inter, system-ui, sans-serif" font-weight="600" font-size="36" letter-spacing="-0.5">Sharma</text>
+            <text x="242" y="${showSubtitle ? '52' : '48'}" fill="#F79B46" font-family="Poppins, Inter, system-ui, sans-serif" font-weight="600" font-size="36">L</text>
+            <text x="262" y="${showSubtitle ? '52' : '48'}" fill="#F79B46" font-family="Newsreader, Georgia, serif" font-weight="500" font-size="39">αβ</text>
+            ${
+              showSubtitle
+                ? '<text x="94" y="76" fill="#E2E8F0" font-family="Newsreader, Georgia, serif" font-size="13.5" letter-spacing="4.6">UNIVERSITY OF WINDSOR</text>'
+                : ''
+            }
+          </svg>
+        `;
+      }
+
+      function setAssetStatus(which, label) {
+        const el = document.getElementById(which === 'bg' ? 'status-bg-label' : 'status-logo-label');
+        if (el) el.textContent = label;
+      }
+
+      function renderLogos(src, isTransparentPng) {
+        const slots = document.querySelectorAll('.logo-slot');
+        slots.forEach((slot) => {
+          const variant = slot.dataset.variant || 'navbar';
+          slot.innerHTML = '';
+
+          if (!src) {
+            slot.innerHTML = buildFallbackLogoSVG(variant);
+            return;
+          }
+
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = 'SharmaLαβ — University of Windsor';
+          img.draggable = false;
+          img.className =
+            variant === 'navbar'
+              ? 'h-8 sm:h-9 w-auto object-contain select-none'
+              : 'w-full h-auto object-contain select-none';
+
+          if (!isTransparentPng) {
+            img.classList.add('logo-img-screen');
+          }
+          slot.appendChild(img);
+        });
+      }
+
+      /* Strip solid black background and auto-crop to exact logo bounds */
+      function processTransparentLogo(imgEl) {
+        try {
+          const w = imgEl.naturalWidth;
+          const h = imgEl.naturalHeight;
+          if (!w || !h) return null;
+
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(imgEl, 0, 0);
+
+          const imgData = ctx.getImageData(0, 0, w, h);
+          const data = imgData.data;
+
+          let minX = w, minY = h, maxX = 0, maxY = 0;
+          let found = false;
+
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              const i = (y * w + x) * 4;
+              const r = data[i];
+              const g = data[i + 1];
+              const b = data[i + 2];
+              const maxC = Math.max(r, g, b);
+
+              if (maxC <= 14) {
+                data[i + 3] = 0;
+              } else if (maxC < 52) {
+                const alpha = (maxC - 14) / 38;
+                data[i] = Math.min(255, Math.round(r / alpha));
+                data[i + 1] = Math.min(255, Math.round(g / alpha));
+                data[i + 2] = Math.min(255, Math.round(b / alpha));
+                data[i + 3] = Math.round(alpha * 255);
+              } else {
+                data[i + 3] = 255;
+              }
+
+              if (data[i + 3] > 20) {
+                found = true;
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+              }
+            }
+          }
+
+          if (!found) return null;
+          ctx.putImageData(imgData, 0, 0);
+
+          const pad = 4;
+          const cx = Math.max(0, minX - pad);
+          const cy = Math.max(0, minY - pad);
+          const cw = Math.min(w - cx, maxX - minX + 1 + pad * 2);
+          const ch = Math.min(h - cy, maxY - minY + 1 + pad * 2);
+
+          const out = document.createElement('canvas');
+          out.width = cw;
+          out.height = ch;
+          out.getContext('2d').drawImage(canvas, cx, cy, cw, ch, 0, 0, cw, ch);
+
+          return out.toDataURL('image/png');
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function probeLogoSources(candidates, idx = 0) {
+        if (idx >= candidates.length) {
+          setAssetStatus('logo', 'Built-in SVG fallback');
+          renderLogos(null, false);
+          return;
+        }
+
+        const testImg = new Image();
+        testImg.crossOrigin = 'anonymous';
+        testImg.onload = () => {
+          const processed = processTransparentLogo(testImg);
+          if (processed) {
+            transparentLogoDataUrl = processed;
+            const dlBtn = document.getElementById('download-transparent-logo-btn');
+            if (dlBtn) dlBtn.disabled = false;
+            setAssetStatus('logo', `${candidates[idx]} (BG removed)`);
+            renderLogos(processed, true);
+          } else {
+            setAssetStatus('logo', `${candidates[idx]} (blended)`);
+            renderLogos(candidates[idx], false);
+          }
+        };
+        testImg.onerror = () => probeLogoSources(candidates, idx + 1);
+        testImg.src = candidates[idx];
+      }
+
+      function applyLogoFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Please select a valid image file for the logo.', 'warn');
+          return;
+        }
+        const url = URL.createObjectURL(file);
+        const testImg = new Image();
+        testImg.onload = () => {
+          const processed = processTransparentLogo(testImg);
+          if (processed) {
+            transparentLogoDataUrl = processed;
+            const dlBtn = document.getElementById('download-transparent-logo-btn');
+            if (dlBtn) dlBtn.disabled = false;
+            setAssetStatus('logo', `${file.name} (BG removed)`);
+            renderLogos(processed, true);
+            showToast(`Logo "${file.name}" applied with black background removed.`, 'success');
+          } else {
+            setAssetStatus('logo', `${file.name} (blended)`);
+            renderLogos(url, false);
+            showToast(`Logo "${file.name}" applied.`, 'success');
+          }
+        };
+        testImg.onerror = () => showToast('Could not read the selected logo image.', 'warn');
+        testImg.src = url;
+      }
+
+      /* ======================================================================
+         4. REAL HERO BACKGROUND LOADER (landing bg-1.jpg + manual upload/reset)
+         ====================================================================== */
+      const HERO_BG_CANDIDATES = [
+        'landing bg-1.jpg',
+        'landing%20bg-1.jpg',
+        './landing bg-1.jpg',
+        './landing-bg-1.jpg'
+      ];
+      let heroBgAttempt = 0;
+      let isCustomBgUploaded = false;
+
+      function initHeroBackground() {
+        const heroBgImg = document.getElementById('hero-bg-img');
+        if (!heroBgImg) return;
+
+        heroBgImg.addEventListener('load', () => {
+          heroBgImg.classList.remove('opacity-0');
+          heroBgImg.classList.add('opacity-100');
+          if (!isCustomBgUploaded) {
+            setAssetStatus('bg', HERO_BG_CANDIDATES[Math.min(heroBgAttempt, HERO_BG_CANDIDATES.length - 1)]);
+          }
+        });
+
+        heroBgImg.addEventListener('error', () => {
+          if (isCustomBgUploaded) return;
+          heroBgAttempt++;
+          if (heroBgAttempt < HERO_BG_CANDIDATES.length) {
+            heroBgImg.src = HERO_BG_CANDIDATES[heroBgAttempt];
+          } else {
+            heroBgImg.classList.add('opacity-0');
+            setAssetStatus('bg', 'Not found — use Upload BG');
+          }
+        });
+
+        if (heroBgImg.complete && heroBgImg.naturalWidth > 0) {
+          heroBgImg.classList.remove('opacity-0');
+          heroBgImg.classList.add('opacity-100');
+          setAssetStatus('bg', HERO_BG_CANDIDATES[0]);
+        }
+      }
+
+      function applyBgFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Please select a valid image file for the hero background.', 'warn');
+          return;
+        }
+        const heroBgImg = document.getElementById('hero-bg-img');
+        if (!heroBgImg) return;
+        isCustomBgUploaded = true;
+        const url = URL.createObjectURL(file);
+        heroBgImg.src = url;
+        setAssetStatus('bg', file.name);
+        showToast(`Hero background "${file.name}" applied.`, 'success');
+      }
+
+      function resetLocalAssets() {
+        isCustomBgUploaded = false;
+        heroBgAttempt = 0;
+        transparentLogoDataUrl = null;
+        const dlBtn = document.getElementById('download-transparent-logo-btn');
+        if (dlBtn) dlBtn.disabled = true;
+
+        const heroBgImg = document.getElementById('hero-bg-img');
+        if (heroBgImg) {
+          heroBgImg.classList.add('opacity-0');
+          heroBgImg.src = HERO_BG_CANDIDATES[0];
+        }
+
+        probeLogoSources([
+          'landing logo.png',
+          'landing%20logo.png',
+          './landing logo.png',
+          './landing-logo.png'
+        ]);
+        showToast('Assets reset to default files.');
+      }
+
+      /* ======================================================================
+         5. RENDER DYNAMIC ACADEMIC LAB SECTIONS
+         ====================================================================== */
+      function renderResearchPillars() {
+        const grid = document.getElementById('research-grid');
+        if (!grid) return;
+
+        grid.innerHTML = RESEARCH_PILLARS.map(
+          (item) => `
+          <article id="${item.id}" class="scroll-3d lab-card rounded-xl p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-700 dark:text-sky-400">${escapeHtml(item.code)}</span>
+                <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(item.lead)}</span>
+              </div>
+              <h3 class="mt-3.5 font-heading text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white leading-snug">
+                ${escapeHtml(item.title)}
+              </h3>
+              <p class="mt-3 text-[15px] leading-[1.76] text-slate-600 dark:text-slate-300">
+                ${escapeHtml(item.summary)}
+              </p>
+              <div class="mt-5 flex flex-wrap gap-2">
+                ${item.methods
+                  .map(
+                    (m) =>
+                      `<span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-white/5 border hairline-border text-slate-600 dark:text-slate-300">${escapeHtml(m)}</span>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+            <div class="mt-7 pt-5 border-t hairline-border flex items-center justify-between">
+              <button
+                type="button"
+                data-open-research="${item.id}"
+                class="text-xs font-mono uppercase tracking-wider text-cyan-700 dark:text-sky-300 hover:text-amber-700 dark:hover:text-amber-400 transition"
+              >
+                Explore Projects &amp; Methods →
+              </button>
+            </div>
+          </article>
+        `
+        ).join('');
+      }
+
+      function renderPublications(topic = 'featured') {
+        const list = document.getElementById('publications-list');
+        const note = document.getElementById('pub-count-note');
+        if (!list) return;
+
+        const filtered =
+          topic === 'all'
+            ? PUBLICATIONS
+            : topic === 'featured'
+            ? PUBLICATIONS.filter((p) => p.featured)
+            : PUBLICATIONS.filter((p) => Array.isArray(p.topics) && p.topics.includes(topic));
+
+        if (note) {
+          note.textContent =
+            topic === 'featured'
+              ? `Showing ${filtered.length} featured publications (${PUBLICATIONS.length} total peer-reviewed records, 2012–2025)`
+              : `Showing ${filtered.length} of ${PUBLICATIONS.length} peer-reviewed publications (2012–2025)`;
+        }
+
+        if (!filtered.length) {
+          list.innerHTML = '<p class="py-12 text-center text-sm text-slate-500">No publications found in this category.</p>';
+          return;
+        }
+
+        list.innerHTML = filtered
+          .map((pub) => {
+            const pubmedLink = pub.pmid
+              ? `<a href="https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(pub.pmid)}/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-mono border hairline-border text-cyan-700 dark:text-sky-300 hover:border-cyan-500/60 transition">PMID: ${escapeHtml(pub.pmid)} ↗</a>`
+              : '';
+            const externalLink = pub.url
+              ? `<a href="${escapeHtml(pub.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-mono border hairline-border text-amber-700 dark:text-amber-300 hover:border-amber-500/60 transition">PDF ↗</a>`
+              : pub.doi
+              ? `<a href="https://doi.org/${encodeURIComponent(pub.doi)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-mono border hairline-border text-slate-700 dark:text-slate-200 hover:border-sky-400/50 transition">DOI ↗</a>`
+              : '';
+
+            return `
+          <article id="${pub.id}" class="py-7 transition-colors">
+            <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+              <div class="max-w-3xl">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                  <span class="font-semibold text-amber-700 dark:text-amber-400">${pub.year}</span>
+                  <span class="text-slate-400">·</span>
+                  <span class="text-cyan-700 dark:text-sky-300">${escapeHtml(pub.venue)}</span>
+                  ${
+                    pub.featured
+                      ? '<span class="px-2 py-0.5 rounded bg-amber-500/12 text-amber-800 dark:text-amber-300 border border-amber-500/25">Featured</span>'
+                      : ''
+                  }
+                </div>
+                <h3 class="mt-2 font-heading text-lg sm:text-xl font-semibold text-slate-900 dark:text-white leading-snug">
+                  ${escapeHtml(pub.title)}
+                </h3>
+                <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${escapeHtml(pub.authors)}</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 shrink-0 md:pt-1">
+                <button
+                  type="button"
+                  data-toggle-abstract="${pub.id}"
+                  aria-expanded="false"
+                  class="px-3 py-1.5 rounded-lg text-xs font-medium border hairline-border text-slate-700 dark:text-slate-200 hover:border-sky-400/50 transition"
+                >
+                  Summary
+                </button>
+                ${pubmedLink}
+                ${externalLink}
+                <button
+                  type="button"
+                  data-copy-bib="${pub.id}"
+                  class="px-3 py-1.5 rounded-lg text-xs font-mono border hairline-border text-slate-700 dark:text-slate-200 hover:border-amber-400/50 transition"
+                >
+                  BibTeX
+                </button>
+              </div>
+            </div>
+
+            <div id="abstract-${pub.id}" class="hidden mt-4 pt-4 border-t hairline-border max-w-3xl">
+              <p class="text-sm leading-[1.78] text-slate-600 dark:text-slate-300">${escapeHtml(pub.abstract)}</p>
+              <div class="mt-3 flex flex-wrap gap-3 font-mono text-xs text-slate-500 dark:text-slate-400">
+                ${pub.pmid ? `<span>PMID: ${escapeHtml(pub.pmid)}</span>` : ''}
+                ${pub.doi ? `<span>DOI: ${escapeHtml(pub.doi)}</span>` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+          })
+          .join('');
+      }
+
+      function renderResources() {
+        const grid = document.getElementById('resources-grid');
+        if (!grid) return;
+
+        grid.innerHTML = RESOURCES.map(
+          (res) => `
+          <article id="${res.id}" class="scroll-3d lab-card rounded-xl p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-700 dark:text-sky-400">${escapeHtml(res.category)}</span>
+                <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(res.version)}</span>
+              </div>
+              <h3 class="mt-3.5 font-heading text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white">
+                ${escapeHtml(res.title)}
+              </h3>
+              <p class="mt-3 text-[15px] leading-[1.75] text-slate-600 dark:text-slate-300">
+                ${escapeHtml(res.summary)}
+              </p>
+            </div>
+            <div class="mt-7 pt-5 border-t hairline-border flex items-center justify-between">
+              <button
+                type="button"
+                data-open-resource="${res.id}"
+                class="text-xs font-mono uppercase tracking-wider text-cyan-700 dark:text-sky-300 hover:text-amber-700 dark:hover:text-amber-400 transition"
+              >
+                Inspect Details →
+              </button>
+            </div>
+          </article>
+        `
+        ).join('');
+      }
+
+      function renderPeople(role = 'all') {
+        const grid = document.getElementById('people-grid');
+        if (!grid) return;
+
+        const filtered = role === 'all' ? PEOPLE : PEOPLE.filter((m) => m.role === role);
+
+        const memberCards = filtered
+          .map(
+            (person) => `
+          <article id="${person.id}" class="lab-card rounded-xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-4">
+                <div class="w-11 h-11 rounded-lg bg-slate-100 dark:bg-[#06131d] border hairline-border flex items-center justify-center font-heading text-sm font-semibold text-slate-800 dark:text-slate-100 shrink-0">
+                  ${escapeHtml(person.initials)}
+                </div>
+                <div>
+                  <h3 class="font-heading text-lg font-semibold text-slate-900 dark:text-white leading-tight">${escapeHtml(person.name)}</h3>
+                  <p class="text-xs font-mono text-cyan-700 dark:text-sky-300 mt-0.5">${escapeHtml(person.roleLabel)}</p>
+                </div>
+              </div>
+              <p class="mt-4 text-xs font-mono text-amber-700 dark:text-amber-400">
+                ${escapeHtml(person.focus)}
+              </p>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                ${escapeHtml(person.bio)}
+              </p>
+            </div>
+          </article>
+        `
+          )
+          .join('');
+
+        const joinCard = `
+          <article class="lab-card rounded-xl p-6 flex flex-col justify-between border-dashed">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-amber-700 dark:text-amber-400">Join the Group</span>
+              <h3 class="mt-2 font-heading text-lg font-semibold text-slate-900 dark:text-white">Prospective Trainees</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                We welcome applications from motivated postdocs, Ph.D. and Master’s students, and undergraduates. Send your CV, letter of interest, and transcripts to <span class="font-mono text-xs text-cyan-700 dark:text-sky-300">vijendra.sharma@uwindsor.ca</span>.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t hairline-border">
+              <button
+                type="button"
+                data-open-join="true"
+                class="text-xs font-mono uppercase tracking-wider text-amber-700 dark:text-amber-400 hover:underline"
+              >
+                View Open Opportunities →
+              </button>
+            </div>
+          </article>
+        `;
+
+        grid.innerHTML = memberCards + joinCard;
+      }
+
+      function renderOpenPositions() {
+        const container = document.getElementById('open-positions-list');
+        if (!container) return;
+
+        container.innerHTML = OPEN_POSITIONS.map(
+          (pos) => `
+          <div id="${pos.id}" class="p-4 rounded-xl bg-slate-50 dark:bg-white/5 border hairline-border">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-heading text-base sm:text-lg font-semibold text-slate-900 dark:text-white">${escapeHtml(pos.title)}</h4>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">${escapeHtml(pos.term)}</span>
+            </div>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(pos.desc)}</p>
+          </div>
+        `
+        ).join('');
+      }
+
+      /* ======================================================================
+         6. GLOBAL SEARCH BAR IN TOP TAB
+         ====================================================================== */
+      function initGlobalSearch() {
+        const desktopInput = document.getElementById('global-search-input');
+        const mobileInput = document.getElementById('mobile-global-search-input');
+        const mobileBtn = document.getElementById('mobile-search-btn');
+        const resultsPanel = document.getElementById('global-search-results');
+        const resultsList = document.getElementById('global-search-list');
+        const statusEl = document.getElementById('global-search-status');
+        const closeBtn = document.getElementById('close-search-btn');
+
+        if (!resultsPanel || !resultsList) return;
+
+        const searchIndex = [
+          ...RESEARCH_PILLARS.map((r) => ({
+            type: 'Research',
+            title: r.title,
+            subtitle: r.methods.join(' · '),
+            keywords: `${r.title} ${r.summary} ${r.methods.join(' ')} ${r.lead}`.toLowerCase(),
+            sectionId: 'research',
+            targetId: r.id
+          })),
+          {
+            type: 'News',
+            title: 'QR2 inhibitors reduce metabolic burden and reverse Alzheimer’s disease phenotype',
+            subtitle: 'Journal of Clinical Investigation · Collaborative Study',
+            keywords: 'news qr2 quinone reductase 2 inhibitors alzheimers metabolic stress jci'.toLowerCase(),
+            sectionId: 'research',
+            targetId: 'news-qr2-jci'
+          },
+          {
+            type: 'Funding',
+            title: 'WE-SPARK Health Institute — Igniting Discovery Grant (2023)',
+            subtitle: 'Cell-type-specific dysregulated mRNA translation in Alzheimer’s disease',
+            keywords: 'funding grant we-spark igniting discovery alzheimers eif2a kinases'.toLowerCase(),
+            sectionId: 'resources',
+            targetId: 'funding-wespark'
+          },
+          ...PUBLICATIONS.map((p) => ({
+            type: 'Publication',
+            title: p.title,
+            subtitle: `${p.year} · ${p.venue}`,
+            keywords: `${p.title} ${p.authors} ${p.venue} ${p.topicLabel} ${p.pmid || ''} ${p.doi || ''} ${p.abstract}`.toLowerCase(),
+            sectionId: 'publications',
+            targetId: p.id
+          })),
+          ...RESOURCES.map((r) => ({
+            type: 'Course / Protocol',
+            title: r.title,
+            subtitle: `${r.category} · ${r.version}`,
+            keywords: `${r.title} ${r.summary} ${r.category} ${r.version}`.toLowerCase(),
+            sectionId: 'resources',
+            targetId: r.id
+          })),
+          {
+            type: 'People',
+            title: 'Vijendra Sharma, Ph.D.',
+            subtitle: 'Principal Investigator · Assistant Professor, Biomedical Sciences',
+            keywords: 'vijendra sharma principal investigator assistant professor biomedical sciences windsor'.toLowerCase(),
+            sectionId: 'people',
+            targetId: 'pi-spotlight'
+          },
+          ...PEOPLE.map((m) => ({
+            type: 'People',
+            title: m.name,
+            subtitle: `${m.roleLabel} · ${m.focus}`,
+            keywords: `${m.name} ${m.roleLabel} ${m.focus} ${m.bio}`.toLowerCase(),
+            sectionId: 'people',
+            targetId: m.id
+          })),
+          ...OPEN_POSITIONS.map((o) => ({
+            type: 'Opportunity',
+            title: o.title,
+            subtitle: o.term,
+            keywords: `${o.title} ${o.term} ${o.desc} join apply`.toLowerCase(),
+            openJoin: true
+          }))
+        ];
+
+        function openPanel() {
+          resultsPanel.classList.add('open');
+        }
+
+        function closePanel() {
+          resultsPanel.classList.remove('open');
+        }
+
+        function navigateToMatch(item) {
+          closePanel();
+          if (desktopInput) desktopInput.blur();
+          if (mobileInput) mobileInput.blur();
+
+          if (item.openJoin) {
+            openJoinModal();
+            return;
+          }
+
+          if (item.type === 'Publication') {
+            document.querySelectorAll('#pub-filters .filter-pill').forEach((b) => {
+              b.classList.toggle('active', b.dataset.topic === 'all');
+            });
+            renderPublications('all');
+          } else if (item.type === 'People' && item.targetId !== 'pi-spotlight') {
+            document.querySelectorAll('#people-filters .filter-pill').forEach((b) => {
+              b.classList.toggle('active', b.dataset.role === 'all');
+            });
+            renderPeople('all');
+          }
+
+          const target = document.getElementById(item.targetId) || document.getElementById(item.sectionId);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            target.classList.remove('search-highlight');
+            void target.offsetWidth;
+            target.classList.add('search-highlight');
+          }
+        }
+
+        function updateResults(rawQuery) {
+          const trimmed = (rawQuery || '').trim();
+          const q = trimmed.toLowerCase();
+          const matches = q
+            ? searchIndex.filter((item) => item.keywords.includes(q)).slice(0, 8)
+            : searchIndex.slice(0, 6);
+
+          if (statusEl) {
+            statusEl.textContent = q
+              ? `${matches.length} result${matches.length === 1 ? '' : 's'} for "${trimmed}"`
+              : 'Quick Navigation & Lab Index';
+          }
+
+          resultsList.innerHTML = '';
+
+          if (!matches.length) {
+            const empty = document.createElement('div');
+            empty.className = 'px-4 py-6 text-center text-sm text-slate-400';
+            empty.textContent = `No lab items matched "${trimmed}".`;
+            resultsList.appendChild(empty);
+            return;
+          }
+
+          matches.forEach((item) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className =
+              'w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition flex items-start justify-between gap-3';
+            btn.innerHTML = `
+              <div class="min-w-0">
+                <div class="text-sm font-medium text-white truncate">${escapeHtml(item.title)}</div>
+                <div class="text-xs text-slate-400 truncate mt-0.5">${escapeHtml(item.subtitle)}</div>
+              </div>
+              <span class="shrink-0 font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-sky-400/15 text-sky-300 border border-sky-400/25">${escapeHtml(item.type)}</span>
+            `;
+            btn.addEventListener('click', () => navigateToMatch(item));
+            resultsList.appendChild(btn);
+          });
+        }
+
+        if (desktopInput) {
+          desktopInput.addEventListener('focus', () => {
+            updateResults(desktopInput.value);
+            openPanel();
+          });
+          desktopInput.addEventListener('input', () => {
+            updateResults(desktopInput.value);
+            openPanel();
+          });
+        }
+
+        if (mobileBtn) {
+          mobileBtn.addEventListener('click', () => {
+            updateResults(mobileInput ? mobileInput.value : '');
+            openPanel();
+            if (mobileInput) setTimeout(() => mobileInput.focus(), 50);
+          });
+        }
+
+        if (mobileInput) {
+          mobileInput.addEventListener('input', () => {
+            updateResults(mobileInput.value);
+            openPanel();
+          });
+        }
+
+        if (closeBtn) {
+          closeBtn.addEventListener('click', closePanel);
+        }
+
+        document.addEventListener('click', (e) => {
+          if (
+            !resultsPanel.contains(e.target) &&
+            e.target !== desktopInput &&
+            (!mobileBtn || !mobileBtn.contains(e.target))
+          ) {
+            closePanel();
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          const activeTag = document.activeElement && document.activeElement.tagName;
+          const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
+          if (e.key === '/' && !isTyping) {
+            e.preventDefault();
+            if (desktopInput && window.innerWidth >= 768) {
+              desktopInput.focus();
+              updateResults(desktopInput.value);
+              openPanel();
+            } else {
+              updateResults('');
+              openPanel();
+              if (mobileInput) setTimeout(() => mobileInput.focus(), 50);
+            }
+          } else if (e.key === 'Escape') {
+            closePanel();
+          }
+        });
+      }
+
+      /* ======================================================================
+         7. MODALS & DRAWER HELPERS
+         ====================================================================== */
+      function openDetailModal(tag, title, bodyHTML) {
+        const modal = document.getElementById('detail-modal');
+        if (!modal) return;
+        document.getElementById('detail-modal-tag').textContent = tag;
+        document.getElementById('detail-modal-title').textContent = title;
+        document.getElementById('detail-modal-body').innerHTML = bodyHTML;
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDetailModal() {
+        const modal = document.getElementById('detail-modal');
+        if (modal) modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      function openJoinModal() {
+        const modal = document.getElementById('join-modal');
+        if (modal) modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeJoinModal() {
+        const modal = document.getElementById('join-modal');
+        if (modal) modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      /* ======================================================================
+         8. THREE.JS HIGHLY DETAILED & TEXTURED 3D SCROLL NEURAL ENVIRONMENT
+         ====================================================================== */
+      const threeState = {
+        targetScroll: 0,
+        smoothScroll: 0,
+        scrollVelocity: 0,
+        mouseX: 0,
+        mouseY: 0,
+        dragRotX: 0,
+        dragRotY: 0,
+        updateTheme: null
+      };
+
+      function createCorticalTexture(mode) {
+        const size = 512;
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext('2d');
+
+        ctx.fillStyle = mode === 'bump' ? '#707070' : '#102838';
+        ctx.fillRect(0, 0, size, size);
+
+        for (let i = 0; i < 6500; i++) {
+          const x = Math.random() * size;
+          const y = Math.random() * size;
+          const v = mode === 'bump'
+            ? 85 + Math.floor(Math.random() * 90)
+            : 18 + Math.floor(Math.random() * 44);
+          ctx.fillStyle = mode === 'bump'
+            ? `rgba(${v},${v},${v},0.35)`
+            : `rgba(${v},${Math.min(255, v + 32)},${Math.min(255, v + 56)},0.28)`;
+          ctx.fillRect(x, y, 2, 2);
+        }
+
+        for (let s = 0; s < 48; s++) {
+          let x = Math.random() * size;
+          let y = Math.random() * size;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          for (let step = 0; step < 12; step++) {
+            x += (Math.random() - 0.5) * 64;
+            y += (Math.random() - 0.5) * 64;
+            ctx.lineTo(x, y);
+          }
+          ctx.lineWidth = 1.2 + Math.random() * 3.2;
+          ctx.strokeStyle = mode === 'bump'
+            ? (s % 2 === 0 ? 'rgba(235,235,235,0.45)' : 'rgba(25,25,25,0.4)')
+            : (s % 3 === 0 ? 'rgba(56,189,248,0.22)' : 'rgba(245,155,66,0.12)');
+          ctx.stroke();
+        }
+
+        for (let r = 0; r < 24; r++) {
+          const cx = Math.random() * size;
+          const cy = Math.random() * size;
+          const rad = 14 + Math.random() * 68;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = mode === 'bump'
+            ? 'rgba(215,215,215,0.25)'
+            : 'rgba(125,211,252,0.14)';
+          ctx.stroke();
+        }
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        return tex;
+      }
+
+      function createAxonTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 64;
+        const ctx = c.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 256, 0);
+        grad.addColorStop(0.0, '#0c2c40');
+        grad.addColorStop(0.18, '#38bdf8');
+        grad.addColorStop(0.24, '#081b29');
+        grad.addColorStop(0.5, '#1e6e96');
+        grad.addColorStop(0.72, '#38bdf8');
+        grad.addColorStop(0.78, '#081b29');
+        grad.addColorStop(1.0, '#0c2c40');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 256, 64);
+
+        ctx.strokeStyle = 'rgba(224,242,254,0.22)';
+        ctx.lineWidth = 1;
+        for (let y = 4; y < 64; y += 6) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(256, y);
+          ctx.stroke();
+        }
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(8, 1);
+        return tex;
+      }
+
+      function createGlowSpriteTexture() {
+        const c = document.createElement('canvas');
+        c.width = 128;
+        c.height = 128;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(64, 64, 2, 64, 64, 62);
+        g.addColorStop(0, 'rgba(255,255,255,1)');
+        g.addColorStop(0.25, 'rgba(186,230,253,0.85)');
+        g.addColorStop(0.6, 'rgba(56,189,248,0.24)');
+        g.addColorStop(1, 'rgba(56,189,248,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 128, 128);
+        return new THREE.CanvasTexture(c);
+      }
+
+      function initThreeScrollStage() {
+        const canvas = document.getElementById('three-scroll-stage');
+        if (!canvas || typeof THREE === 'undefined') return;
+
+        try {
+          const renderer = new THREE.WebGLRenderer({
+            canvas,
+            alpha: true,
+            antialias: true,
+            powerPreference: 'high-performance'
+          });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(window.innerWidth, window.innerHeight);
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 1.15;
+
+          const scene = new THREE.Scene();
+          scene.fog = new THREE.FogExp2(0xf1f5f9, 0.015);
+
+          const camera = new THREE.PerspectiveCamera(
+            52,
+            window.innerWidth / window.innerHeight,
+            0.1,
+            160
+          );
+          camera.position.set(0, 18, 24);
+
+          const ambientLight = new THREE.AmbientLight(0xffffff, 0.92);
+          scene.add(ambientLight);
+
+          const keyLight = new THREE.DirectionalLight(0xbae6fd, 1.18);
+          keyLight.position.set(16, 26, 22);
+          scene.add(keyLight);
+
+          const rimLight = new THREE.DirectionalLight(0xf59b42, 0.72);
+          rimLight.position.set(-18, -10, 10);
+          scene.add(rimLight);
+
+          const travelLightCyan = new THREE.PointLight(0x38bdf8, 2.2, 46, 1.6);
+          travelLightCyan.position.set(6, 14, 10);
+          scene.add(travelLightCyan);
+
+          const travelLightAmber = new THREE.PointLight(0xf59b42, 1.6, 42, 1.6);
+          travelLightAmber.position.set(-8, 6, 8);
+          scene.add(travelLightAmber);
+
+          const corticalColorTex = createCorticalTexture('color');
+          corticalColorTex.repeat.set(4, 8);
+          const corticalBumpTex = createCorticalTexture('bump');
+          corticalBumpTex.repeat.set(4, 8);
+
+          const somaBumpTex = createCorticalTexture('bump');
+          somaBumpTex.repeat.set(2, 2);
+
+          const axonTex = createAxonTexture();
+          const glowTex = createGlowSpriteTexture();
+
+          const worldGroup = new THREE.Group();
+          scene.add(worldGroup);
+
+          /* LAYER A: Sculpted & Textured 3D Cortical Topographic Surface */
+          const terrainGeo = new THREE.PlaneGeometry(66, 128, 72, 124);
+          const tPos = terrainGeo.attributes.position;
+          const baseZ = new Float32Array(tPos.count);
+
+          for (let i = 0; i < tPos.count; i++) {
+            const x = tPos.getX(i);
+            const y = tPos.getY(i);
+            const fold1 = Math.sin(x * 0.16 + y * 0.09) * 2.4;
+            const fold2 = Math.cos(x * 0.31 - y * 0.17) * 1.15;
+            const fold3 = Math.sin(x * 0.62 + y * 0.44) * 0.42;
+            const valley = -Math.exp(-(x * x) / 340) * 2.2;
+            const z = fold1 + fold2 + fold3 + valley;
+            baseZ[i] = z;
+            tPos.setZ(i, z);
+          }
+          terrainGeo.computeVertexNormals();
+
+          const terrainMat = new THREE.MeshStandardMaterial({
+            color: 0xd6e4f0,
+            map: corticalColorTex,
+            bumpMap: corticalBumpTex,
+            bumpScale: 0.72,
+            roughness: 0.58,
+            metalness: 0.32,
+            transparent: true,
+            opacity: 0.7
+          });
+          const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
+          terrainMesh.position.set(0, -18, -14);
+          worldGroup.add(terrainMesh);
+
+          const wireMat = new THREE.MeshBasicMaterial({
+            color: 0x0e7490,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.16
+          });
+          const terrainWire = new THREE.Mesh(terrainGeo, wireMat);
+          terrainWire.position.set(0, -18, -13.85);
+          worldGroup.add(terrainWire);
+
+          /* LAYER B: Sculpted Organic Somas (5 Major Landmarks + Satellite Nodes) */
+          const somaMat = new THREE.MeshStandardMaterial({
+            color: 0x0e7490,
+            bumpMap: somaBumpTex,
+            bumpScale: 0.32,
+            roughness: 0.34,
+            metalness: 0.52,
+            emissive: 0x155e75,
+            emissiveIntensity: 0.24
+          });
+
+          const accentSomaMat = new THREE.MeshStandardMaterial({
+            color: 0xc26d18,
+            bumpMap: somaBumpTex,
+            bumpScale: 0.28,
+            roughness: 0.32,
+            metalness: 0.48,
+            emissive: 0x9a3412,
+            emissiveIntensity: 0.24
+          });
+
+          const ringMat = new THREE.LineBasicMaterial({
+            color: 0x0e7490,
+            transparent: true,
+            opacity: 0.28
+          });
+
+          function createSculptedSomaGeometry(radius, detail) {
+            const g = new THREE.IcosahedronGeometry(radius, detail);
+            const p = g.attributes.position;
+            const v = new THREE.Vector3();
+            for (let i = 0; i < p.count; i++) {
+              v.fromBufferAttribute(p, i);
+              const n =
+                1 +
+                0.12 * Math.sin(v.x * 3.1 + v.y * 2.4) +
+                0.08 * Math.cos(v.z * 3.7 - v.x * 2.1);
+              v.multiplyScalar(n);
+              p.setXYZ(i, v.x, v.y, v.z);
+            }
+            g.computeVertexNormals();
+            return g;
+          }
+
+          const landmarkCenters = [
+            new THREE.Vector3(10.5, 16, -2.5),
+            new THREE.Vector3(-11.0, 2, -1.5),
+            new THREE.Vector3(11.5, -13, -3.0),
+            new THREE.Vector3(-10.5, -28, -2.0),
+            new THREE.Vector3(9.5, -43, -3.5)
+          ];
+
+          const hubMeshes = [];
+          const satellitePositions = [];
+
+          landmarkCenters.forEach((center, idx) => {
+            const hubGroup = new THREE.Group();
+            hubGroup.position.copy(center);
+
+            const coreGeo = createSculptedSomaGeometry(2.15 + (idx % 2) * 0.35, 3);
+            const coreMesh = new THREE.Mesh(coreGeo, idx % 2 === 1 ? accentSomaMat : somaMat);
+            hubGroup.add(coreMesh);
+
+            const cageGeo = new THREE.IcosahedronGeometry(2.85 + (idx % 2) * 0.35, 1);
+            const cageWire = new THREE.LineSegments(
+              new THREE.WireframeGeometry(cageGeo),
+              ringMat
+            );
+            hubGroup.add(cageWire);
+
+            for (let r = 0; r < 2; r++) {
+              const pts = [];
+              const rad = 3.7 + r * 1.1;
+              for (let s = 0; s <= 72; s++) {
+                const a = (s / 72) * Math.PI * 2;
+                pts.push(Math.cos(a) * rad, Math.sin(a) * rad * 0.35, Math.sin(a) * rad);
+              }
+              const rGeo = new THREE.BufferGeometry();
+              rGeo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+              const ringLine = new THREE.Line(rGeo, ringMat);
+              ringLine.rotation.set(r === 0 ? 0.65 : -0.8, idx * 0.7, 0.35);
+              hubGroup.add(ringLine);
+            }
+
+            worldGroup.add(hubGroup);
+            hubMeshes.push(hubGroup);
+            satellitePositions.push(center.clone());
+          });
+
+          const satGeo = createSculptedSomaGeometry(0.42, 2);
+          for (let i = 0; i < 46; i++) {
+            const t = i / 46;
+            const angle = t * Math.PI * 6.5;
+            const rad = 8.5 + Math.sin(t * Math.PI * 4) * 6.5;
+            const pos = new THREE.Vector3(
+              Math.cos(angle) * rad + (Math.random() - 0.5) * 4.5,
+              24 - t * 76 + (Math.random() - 0.5) * 3.5,
+              Math.sin(angle) * 6.5 - 6.5
+            );
+            const m = new THREE.Mesh(satGeo, i % 6 === 0 ? accentSomaMat : somaMat);
+            m.position.copy(pos);
+            const sc = 0.55 + Math.random() * 0.95;
+            m.scale.setScalar(sc);
+            worldGroup.add(m);
+            satellitePositions.push(pos);
+          }
+
+          /* LAYER C: Curved 3D Textured Axonal Tracts (TubeGeometry) & Filaments */
+          const axonMat = new THREE.MeshStandardMaterial({
+            color: 0x0284c7,
+            map: axonTex,
+            roughness: 0.38,
+            metalness: 0.45,
+            emissive: 0x0c4a6e,
+            emissiveIntensity: 0.35,
+            transparent: true,
+            opacity: 0.56
+          });
+
+          const curves = [];
+          for (let i = 0; i < landmarkCenters.length - 1; i++) {
+            const a = landmarkCenters[i];
+            const b = landmarkCenters[i + 1];
+            const mid1 = new THREE.Vector3().lerpVectors(a, b, 0.33);
+            mid1.x += (i % 2 === 0 ? 4.5 : -4.5);
+            mid1.z += 3.2;
+            const mid2 = new THREE.Vector3().lerpVectors(a, b, 0.68);
+            mid2.x += (i % 2 === 0 ? -3.5 : 3.5);
+            mid2.z -= 2.6;
+
+            const curve = new THREE.CatmullRomCurve3([a, mid1, mid2, b]);
+            curves.push(curve);
+
+            const tubeGeo = new THREE.TubeGeometry(curve, 64, 0.14, 10, false);
+            worldGroup.add(new THREE.Mesh(tubeGeo, axonMat));
+
+            const offsetMid = mid1.clone().add(new THREE.Vector3(1.8, -1.2, -1.6));
+            const branchCurve = new THREE.CatmullRomCurve3([a, offsetMid, b]);
+            curves.push(branchCurve);
+            const branchGeo = new THREE.TubeGeometry(branchCurve, 48, 0.065, 8, false);
+            worldGroup.add(new THREE.Mesh(branchGeo, axonMat));
+          }
+
+          const filamentCoords = [];
+          for (let i = 0; i < satellitePositions.length; i++) {
+            for (let j = i + 1; j < satellitePositions.length; j++) {
+              const d = satellitePositions[i].distanceTo(satellitePositions[j]);
+              if (d < 11.5) {
+                filamentCoords.push(
+                  satellitePositions[i].x, satellitePositions[i].y, satellitePositions[i].z,
+                  satellitePositions[j].x, satellitePositions[j].y, satellitePositions[j].z
+                );
+              }
+            }
+          }
+          const filamentGeo = new THREE.BufferGeometry();
+          filamentGeo.setAttribute('position', new THREE.Float32BufferAttribute(filamentCoords, 3));
+          const filamentMat = new THREE.LineBasicMaterial({
+            color: 0x0f172a,
+            transparent: true,
+            opacity: 0.13
+          });
+          worldGroup.add(new THREE.LineSegments(filamentGeo, filamentMat));
+
+          /* LAYER D: Animated Action-Potential Pulses Traveling Along Axons */
+          const pulseCount = 44;
+          const pulsePositions = new Float32Array(pulseCount * 3);
+          const pulseMeta = [];
+          for (let i = 0; i < pulseCount; i++) {
+            pulseMeta.push({
+              curveIdx: i % curves.length,
+              u: Math.random(),
+              speed: 0.045 + Math.random() * 0.075,
+              dir: i % 3 === 0 ? -1 : 1
+            });
+          }
+          const pulseGeo = new THREE.BufferGeometry();
+          pulseGeo.setAttribute('position', new THREE.BufferAttribute(pulsePositions, 3));
+          const pulseMat = new THREE.PointsMaterial({
+            color: 0xd97706,
+            map: glowTex,
+            size: 1.45,
+            transparent: true,
+            opacity: 0.84,
+            depthWrite: false,
+            blending: THREE.NormalBlending
+          });
+          worldGroup.add(new THREE.Points(pulseGeo, pulseMat));
+
+          /* LAYER E: Deep Volumetric Bokeh Dust Field */
+          const dustCount = 260;
+          const dustPos = new Float32Array(dustCount * 3);
+          for (let i = 0; i < dustCount; i++) {
+            dustPos[i * 3] = (Math.random() - 0.5) * 62;
+            dustPos[i * 3 + 1] = 28 - Math.random() * 94;
+            dustPos[i * 3 + 2] = -22 + Math.random() * 34;
+          }
+          const dustGeo = new THREE.BufferGeometry();
+          dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+          const dustMat = new THREE.PointsMaterial({
+            color: 0x0284c7,
+            map: glowTex,
+            size: 0.95,
+            transparent: true,
+            opacity: 0.3,
+            depthWrite: false,
+            blending: THREE.NormalBlending
+          });
+          const dustPoints = new THREE.Points(dustGeo, dustMat);
+          worldGroup.add(dustPoints);
+
+          let isDragging = false;
+          let lastDragX = 0;
+          let lastDragY = 0;
+          window.addEventListener('mousedown', (e) => {
+            if (e.target.closest('a, button, input, textarea, select, iframe')) return;
+            isDragging = true;
+            lastDragX = e.clientX;
+            lastDragY = e.clientY;
+          });
+          window.addEventListener('mouseup', () => { isDragging = false; });
+          window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const dx = (e.clientX - lastDragX) / window.innerWidth;
+            const dy = (e.clientY - lastDragY) / window.innerHeight;
+            lastDragX = e.clientX;
+            lastDragY = e.clientY;
+            threeState.dragRotY = Math.max(-0.45, Math.min(0.45, threeState.dragRotY + dx * 0.9));
+            threeState.dragRotX = Math.max(-0.25, Math.min(0.25, threeState.dragRotX + dy * 0.6));
+          }, { passive: true });
+
+          threeState.updateTheme = (isLight) => {
+            if (isLight) {
+              scene.fog.color.setHex(0xf1f5f9);
+              scene.fog.density = 0.015;
+              ambientLight.color.setHex(0xffffff);
+              ambientLight.intensity = 0.92;
+              keyLight.intensity = 1.18;
+              rimLight.intensity = 0.72;
+              terrainMat.color.setHex(0xd6e4f0);
+              terrainMat.opacity = 0.7;
+              wireMat.color.setHex(0x0e7490);
+              wireMat.opacity = 0.16;
+              somaMat.color.setHex(0x0e7490);
+              somaMat.emissive.setHex(0x155e75);
+              somaMat.emissiveIntensity = 0.24;
+              accentSomaMat.color.setHex(0xc26d18);
+              accentSomaMat.emissive.setHex(0x9a3412);
+              accentSomaMat.emissiveIntensity = 0.24;
+              axonMat.color.setHex(0x0284c7);
+              axonMat.opacity = 0.56;
+              filamentMat.color.setHex(0x0f172a);
+              filamentMat.opacity = 0.13;
+              ringMat.color.setHex(0x0e7490);
+              ringMat.opacity = 0.28;
+              pulseMat.color.setHex(0xd97706);
+              pulseMat.blending = THREE.NormalBlending;
+              pulseMat.opacity = 0.84;
+              dustMat.color.setHex(0x0284c7);
+              dustMat.blending = THREE.NormalBlending;
+              dustMat.opacity = 0.3;
+            } else {
+              scene.fog.color.setHex(0x040c12);
+              scene.fog.density = 0.019;
+              ambientLight.color.setHex(0x7dd3fc);
+              ambientLight.intensity = 0.48;
+              keyLight.intensity = 1.4;
+              rimLight.intensity = 0.95;
+              terrainMat.color.setHex(0x0b2233);
+              terrainMat.opacity = 0.84;
+              wireMat.color.setHex(0x38bdf8);
+              wireMat.opacity = 0.095;
+              somaMat.color.setHex(0x164e63);
+              somaMat.emissive.setHex(0x083344);
+              somaMat.emissiveIntensity = 0.58;
+              accentSomaMat.color.setHex(0x9a4d12);
+              accentSomaMat.emissive.setHex(0xd97706);
+              accentSomaMat.emissiveIntensity = 0.48;
+              axonMat.color.setHex(0x38bdf8);
+              axonMat.opacity = 0.72;
+              filamentMat.color.setHex(0x38bdf8);
+              filamentMat.opacity = 0.18;
+              ringMat.color.setHex(0x7dd3fc);
+              ringMat.opacity = 0.26;
+              pulseMat.color.setHex(0xfbbf24);
+              pulseMat.blending = THREE.AdditiveBlending;
+              pulseMat.opacity = 0.92;
+              dustMat.color.setHex(0x7dd3fc);
+              dustMat.blending = THREE.AdditiveBlending;
+              dustMat.opacity = 0.46;
+            }
+          };
+
+          window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+          });
+
+          const clock = new THREE.Clock();
+          const tmpPt = new THREE.Vector3();
+
+          function animate() {
+            requestAnimationFrame(animate);
+            const dt = Math.min(clock.getDelta(), 0.05);
+            const t = clock.getElapsedTime();
+
+            const prevSmooth = threeState.smoothScroll;
+            threeState.smoothScroll += (threeState.targetScroll - threeState.smoothScroll) * 0.065;
+            threeState.scrollVelocity = Math.min(1, Math.abs(threeState.smoothScroll - prevSmooth) * 45);
+
+            const scrollY = window.scrollY || window.pageYOffset || 0;
+            const reveal = Math.max(
+              0,
+              Math.min(1, (scrollY - window.innerHeight * 0.18) / (window.innerHeight * 0.45))
+            );
+            canvas.style.opacity = reveal.toFixed(3);
+
+            const camY = 18 - threeState.smoothScroll * 61;
+            const camX = Math.sin(threeState.smoothScroll * Math.PI * 2.2) * 3.4 + threeState.mouseX * 3.2;
+            const camZ = 22.5 - Math.sin(threeState.smoothScroll * Math.PI) * 3.5;
+
+            camera.position.set(camX, camY - threeState.mouseY * 2.2, camZ);
+            camera.lookAt(
+              Math.sin(threeState.smoothScroll * Math.PI * 2.2) * 1.2,
+              camY - 2.6,
+              -4
+            );
+
+            const posAttr = terrainGeo.attributes.position;
+            for (let i = 0; i < posAttr.count; i++) {
+              const x = posAttr.getX(i);
+              const y = posAttr.getY(i);
+              posAttr.setZ(i, baseZ[i] + Math.sin(t * 0.55 + x * 0.12 + y * 0.08) * 0.36);
+            }
+            posAttr.needsUpdate = true;
+
+            hubMeshes.forEach((hub, idx) => {
+              hub.rotation.y = t * (0.14 + idx * 0.025) + threeState.smoothScroll * 2.4;
+              hub.rotation.x = Math.sin(t * 0.3 + idx) * 0.22;
+            });
+
+            axonTex.offset.x -= dt * (0.18 + threeState.scrollVelocity * 0.75);
+
+            const pArr = pulseGeo.attributes.position.array;
+            for (let i = 0; i < pulseCount; i++) {
+              const pm = pulseMeta[i];
+              pm.u += dt * pm.speed * (1 + threeState.scrollVelocity * 3.2) * pm.dir;
+              if (pm.u > 1) pm.u -= 1;
+              if (pm.u < 0) pm.u += 1;
+              curves[pm.curveIdx].getPointAt(pm.u, tmpPt);
+              pArr[i * 3] = tmpPt.x;
+              pArr[i * 3 + 1] = tmpPt.y;
+              pArr[i * 3 + 2] = tmpPt.z;
+            }
+            pulseGeo.attributes.position.needsUpdate = true;
+
+            travelLightCyan.position.set(Math.cos(t * 0.4) * 10, camY + 4, 10);
+            travelLightAmber.position.set(Math.sin(t * 0.35) * -11, camY - 5, 8);
+
+            worldGroup.rotation.y += (threeState.mouseX * 0.08 + threeState.dragRotY - worldGroup.rotation.y) * 0.05;
+            worldGroup.rotation.x += (threeState.mouseY * 0.04 + threeState.dragRotX - worldGroup.rotation.x) * 0.05;
+            dustPoints.rotation.y = t * 0.015;
+
+            renderer.render(scene, camera);
+          }
+
+          animate();
+        } catch (err) {
+          canvas.style.display = 'none';
+        }
+      }
+
+      /* ======================================================================
+         9. SCROLL CHOREOGRAPHY & PARALLAX
+         ====================================================================== */
+      function initScrollAndParallax() {
+        const rootStyle = document.documentElement.style;
+        const heroFg = document.getElementById('hero-foreground');
+        let rafMouse = null;
+
+        window.addEventListener(
+          'mousemove',
+          (e) => {
+            if (rafMouse) return;
+            rafMouse = requestAnimationFrame(() => {
+              const nx = e.clientX / window.innerWidth - 0.5;
+              const ny = e.clientY / window.innerHeight - 0.5;
+              threeState.mouseX = nx;
+              threeState.mouseY = ny;
+              rootStyle.setProperty('--px', `${(-nx * 16).toFixed(1)}px`);
+              rootStyle.setProperty('--py', `${(-ny * 12).toFixed(1)}px`);
+              rafMouse = null;
+            });
+          },
+          { passive: true }
+        );
+
+        function onScrollUpdate() {
+          const scrollY = window.scrollY || window.pageYOffset || 0;
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const progress = Math.max(0, Math.min(1, scrollY / maxScroll));
+
+          threeState.targetScroll = progress;
+          rootStyle.setProperty('--scroll-progress', progress.toFixed(4));
+
+          if (heroFg && scrollY < window.innerHeight * 1.2) {
+            const lift = Math.min(48, scrollY * 0.08);
+            heroFg.style.transform = `translate3d(0, ${-lift}px, 0)`;
+          }
+        }
+
+        window.addEventListener('scroll', onScrollUpdate, { passive: true });
+        onScrollUpdate();
+
+        const revealEls = document.querySelectorAll('.scroll-3d');
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+          );
+          revealEls.forEach((el) => observer.observe(el));
+        } else {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
+      }
+
+      /* ======================================================================
+         10. DOM READY INITIALIZATION
+         ====================================================================== */
+      document.addEventListener('DOMContentLoaded', () => {
+        try {
+          const yearEl = document.getElementById('footer-year');
+          if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+          renderResearchPillars();
+          renderPublications('featured');
+          renderResources();
+          renderPeople('all');
+          renderOpenPositions();
+
+          initHeroBackground();
+          probeLogoSources([
+            'landing logo.png',
+            'landing%20logo.png',
+            './landing logo.png',
+            './landing-logo.png'
+          ]);
+
+          initGlobalSearch();
+          initScrollAndParallax();
+
+          /* ---------- Corrected Day/Night Theme Toggle ----------
+             Bright/Light Mode (default) -> aria-checked="false" (Blue Sky + Clouds + Sun)
+             Dark Mode                   -> aria-checked="true"  (Night Sky + Crescent Moon) */
+          const themeBtn = document.getElementById('theme-toggle-btn');
+
+          function applyTheme(isDark, announce = false) {
+            document.documentElement.classList.toggle('dark', isDark);
+            if (themeBtn) {
+              themeBtn.setAttribute('aria-checked', isDark ? 'true' : 'false');
+            }
+            if (typeof threeState.updateTheme === 'function') {
+              threeState.updateTheme(!isDark);
+            }
+            if (announce) {
+              showToast(isDark ? 'Dark Mode enabled' : 'Bright Mode enabled');
+            }
+          }
+
+          /* Default: Bright (Light) Mode */
+          applyTheme(false, false);
+
+          if (themeBtn) {
+            themeBtn.addEventListener('click', () => {
+              const nextIsDark = !document.documentElement.classList.contains('dark');
+              applyTheme(nextIsDark, true);
+            });
+          }
+
+          /* ---------- Slide-Over Navigation Drawer ---------- */
+          const drawerOverlay = document.getElementById('nav-drawer-overlay');
+          const drawerOpenBtn = document.getElementById('drawer-open-btn');
+          const drawerCloseBtn = document.getElementById('drawer-close-btn');
+
+          function openDrawer() {
+            if (!drawerOverlay) return;
+            drawerOverlay.classList.remove('hidden');
+            if (drawerOpenBtn) drawerOpenBtn.setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
+          }
+
+          function closeDrawer() {
+            if (!drawerOverlay) return;
+            drawerOverlay.classList.add('hidden');
+            if (drawerOpenBtn) drawerOpenBtn.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          }
+
+          if (drawerOpenBtn) drawerOpenBtn.addEventListener('click', openDrawer);
+          if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', closeDrawer);
+          if (drawerOverlay) {
+            drawerOverlay.addEventListener('click', (e) => {
+              if (e.target === drawerOverlay) closeDrawer();
+            });
+          }
+          document.querySelectorAll('.drawer-nav-link').forEach((link) => {
+            link.addEventListener('click', closeDrawer);
+          });
+
+          /* ---------- Local File Loaders & Drag-and-Drop ---------- */
+          const localBgInput = document.getElementById('local-bg-input');
+          const localLogoInput = document.getElementById('local-logo-input');
+
+          ['drawer-load-bg-btn', 'pill-load-bg-btn'].forEach((id) => {
+            const btn = document.getElementById(id);
+            if (btn && localBgInput) btn.addEventListener('click', () => localBgInput.click());
+          });
+
+          ['drawer-load-logo-btn', 'pill-load-logo-btn'].forEach((id) => {
+            const btn = document.getElementById(id);
+            if (btn && localLogoInput) btn.addEventListener('click', () => localLogoInput.click());
+          });
+
+          if (localBgInput) {
+            localBgInput.addEventListener('change', (e) => {
+              if (e.target.files && e.target.files[0]) applyBgFile(e.target.files[0]);
+              e.target.value = '';
+            });
+          }
+
+          if (localLogoInput) {
+            localLogoInput.addEventListener('change', (e) => {
+              if (e.target.files && e.target.files[0]) applyLogoFile(e.target.files[0]);
+              e.target.value = '';
+            });
+          }
+
+          const dlLogoBtn = document.getElementById('download-transparent-logo-btn');
+          if (dlLogoBtn) {
+            dlLogoBtn.addEventListener('click', () => {
+              if (!transparentLogoDataUrl) return;
+              const a = document.createElement('a');
+              a.href = transparentLogoDataUrl;
+              a.download = 'sharmalab-logo-transparent.png';
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              showToast('Downloaded transparent logo PNG.', 'success');
+            });
+          }
+
+          const pillDismiss = document.getElementById('pill-dismiss-btn');
+          const assetPill = document.getElementById('sandbox-asset-pill');
+          const assetRestoreChip = document.getElementById('asset-restore-chip');
+
+          if (pillDismiss && assetPill && assetRestoreChip) {
+            pillDismiss.addEventListener('click', () => {
+              assetPill.classList.add('hidden');
+              assetRestoreChip.classList.remove('hidden');
+            });
+            assetRestoreChip.addEventListener('click', () => {
+              assetRestoreChip.classList.add('hidden');
+              assetPill.classList.remove('hidden');
+            });
+          }
+
+          ['pill-reset-btn', 'drawer-reset-assets-btn'].forEach((id) => {
+            const btn = document.getElementById(id);
+            if (btn) btn.addEventListener('click', resetLocalAssets);
+          });
+
+          /* Map dark/standard palette toggle */
+          const mapToggleBtn = document.getElementById('map-style-toggle');
+          const campusMap = document.getElementById('campus-google-map');
+          if (mapToggleBtn && campusMap) {
+            mapToggleBtn.addEventListener('click', () => {
+              const isDarkFiltered = campusMap.classList.toggle('map-dark-filter');
+              mapToggleBtn.textContent = isDarkFiltered ? 'Standard Map Colors' : 'Dark Map Filter';
+            });
+          }
+
+          const heroEl = document.getElementById('hero');
+          if (heroEl) {
+            heroEl.addEventListener('dragover', (e) => {
+              e.preventDefault();
+              heroEl.classList.add('drag-active');
+            });
+            heroEl.addEventListener('dragleave', () => heroEl.classList.remove('drag-active'));
+            heroEl.addEventListener('drop', (e) => {
+              e.preventDefault();
+              heroEl.classList.remove('drag-active');
+              const files = Array.from((e.dataTransfer && e.dataTransfer.files) || []);
+              files.forEach((f) => {
+                if (f.name.toLowerCase().includes('logo')) {
+                  applyLogoFile(f);
+                } else {
+                  applyBgFile(f);
+                }
+              });
+            });
+          }
+
+          /* ---------- Publication & People Filter Pills ---------- */
+          document.querySelectorAll('#pub-filters .filter-pill').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              document.querySelectorAll('#pub-filters .filter-pill').forEach((b) => b.classList.remove('active'));
+              btn.classList.add('active');
+              renderPublications(btn.dataset.topic || 'all');
+            });
+          });
+
+          document.querySelectorAll('#people-filters .filter-pill').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              document.querySelectorAll('#people-filters .filter-pill').forEach((b) => b.classList.remove('active'));
+              btn.classList.add('active');
+              renderPeople(btn.dataset.role || 'all');
+            });
+          });
+
+          /* ---------- Delegated Interactive Clicks (Modals, Abstracts, Copy) ---------- */
+          document.addEventListener('click', (e) => {
+            const joinBtn = e.target.closest('[data-open-join]');
+            if (joinBtn) {
+              closeDrawer();
+              openJoinModal();
+              return;
+            }
+
+            const resBtn = e.target.closest('[data-open-research]');
+            if (resBtn) {
+              const item = RESEARCH_PILLARS.find((r) => r.id === resBtn.dataset.openResearch);
+              if (item) {
+                openDetailModal(
+                  `${item.code} · ${item.lead}`,
+                  item.title,
+                  `
+                    <p>${escapeHtml(item.summary)}</p>
+                    <div>
+                      <h4 class="font-mono text-xs uppercase tracking-widest text-cyan-600 dark:text-sky-400 mb-2">Active Studies</h4>
+                      <ul class="list-disc pl-5 space-y-1.5">
+                        ${item.activeProjects.map((p) => `<li>${escapeHtml(p)}</li>`).join('')}
+                      </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-white/5 border hairline-border">
+                      <span class="font-mono text-[11px] uppercase tracking-wider text-amber-600 dark:text-amber-400 block mb-1">Methods &amp; Infrastructure</span>
+                      <p class="text-sm">${escapeHtml(item.equipment)}</p>
+                    </div>
+                  `
+                );
+              }
+              return;
+            }
+
+            const rscBtn = e.target.closest('[data-open-resource]');
+            if (rscBtn) {
+              const item = RESOURCES.find((r) => r.id === rscBtn.dataset.openResource);
+              if (item) {
+                openDetailModal(
+                  `${item.category} · ${item.version}`,
+                  item.title,
+                  `
+                    <p>${escapeHtml(item.summary)}</p>
+                    <div>
+                      <div class="flex items-center justify-between mb-2">
+                        <span class="font-mono text-xs uppercase tracking-wider text-cyan-600 dark:text-sky-400">${escapeHtml(item.snippetTitle)}</span>
+                        <button type="button" data-copy-resource="${item.id}" class="px-2.5 py-1 rounded text-xs font-mono border hairline-border hover:border-sky-400/50 transition">Copy Details</button>
+                      </div>
+                      <pre class="p-4 rounded-xl bg-slate-950 text-sky-100 text-xs font-mono overflow-x-auto leading-relaxed">${escapeHtml(item.snippet)}</pre>
+                    </div>
+                  `
+                );
+              }
+              return;
+            }
+
+            const copyRscBtn = e.target.closest('[data-copy-resource]');
+            if (copyRscBtn) {
+              const item = RESOURCES.find((r) => r.id === copyRscBtn.dataset.copyResource);
+              if (item) copyToClipboard(item.snippet, 'Details copied to clipboard');
+              return;
+            }
+
+            const absBtn = e.target.closest('[data-toggle-abstract]');
+            if (absBtn) {
+              const id = absBtn.dataset.toggleAbstract;
+              const panel = document.getElementById(`abstract-${id}`);
+              if (panel) {
+                const isHidden = panel.classList.toggle('hidden');
+                absBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+              }
+              return;
+            }
+
+            const bibBtn = e.target.closest('[data-copy-bib]');
+            if (bibBtn) {
+              const pub = PUBLICATIONS.find((p) => p.id === bibBtn.dataset.copyBib);
+              if (pub) copyToClipboard(buildBibtex(pub), 'BibTeX citation copied');
+              return;
+            }
+
+            const copyTextBtn = e.target.closest('[data-copy-text]');
+            if (copyTextBtn) {
+              copyToClipboard(
+                copyTextBtn.dataset.copyText,
+                copyTextBtn.dataset.copyLabel || 'Copied to clipboard'
+              );
+            }
+          });
+
+          /* Modal Close Handlers */
+          const detailModal = document.getElementById('detail-modal');
+          const joinModal = document.getElementById('join-modal');
+          const detailClose = document.getElementById('detail-modal-close');
+          const joinClose = document.getElementById('join-modal-close');
+
+          if (detailClose) detailClose.addEventListener('click', closeDetailModal);
+          if (joinClose) joinClose.addEventListener('click', closeJoinModal);
+          if (detailModal) {
+            detailModal.addEventListener('click', (e) => {
+              if (e.target === detailModal) closeDetailModal();
+            });
+          }
+          if (joinModal) {
+            joinModal.addEventListener('click', (e) => {
+              if (e.target === joinModal) closeJoinModal();
+            });
+          }
+
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              closeDetailModal();
+              closeJoinModal();
+              closeDrawer();
+            }
+          });
+
+          /* ---------- Forms Validation & Submission ---------- */
+          const contactForm = document.getElementById('contact-form');
+          if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+              e.preventDefault();
+              const honeypot = contactForm.querySelector('input[name="website_url"]');
+              if (honeypot && honeypot.value.trim() !== '') return;
+
+              const name = document.getElementById('contact-name').value.trim();
+              const email = document.getElementById('contact-email').value.trim();
+              const message = document.getElementById('contact-message').value.trim();
+
+              if (!name || !email || !email.includes('@') || !message) {
+                showToast('Please complete your name, valid email, and message.', 'warn');
+                return;
+              }
+              contactForm.reset();
+              showToast('Thank you! Your inquiry for Dr. Vijendra Sharma has been recorded.', 'success');
+            });
+          }
+
+          const joinForm = document.getElementById('join-form');
+          if (joinForm) {
+            joinForm.addEventListener('submit', (e) => {
+              e.preventDefault();
+              const honeypot = joinForm.querySelector('input[name="website_url"]');
+              if (honeypot && honeypot.value.trim() !== '') return;
+
+              const name = document.getElementById('join-name').value.trim();
+              const email = document.getElementById('join-email').value.trim();
+              const note = document.getElementById('join-note').value.trim();
+
+              if (!name || !email || !email.includes('@') || !note) {
+                showToast('Please fill in your name, email, and brief background.', 'warn');
+                return;
+              }
+              joinForm.reset();
+              closeJoinModal();
+              showToast('Expression of interest submitted! We will be in touch.', 'success');
+            });
+          }
+
+          /* ---------- Scroll-Spy for Top Navbar ---------- */
+          const sectionIds = ['hero', 'research', 'publications', 'resources', 'people', 'contact'];
+          const topNavLinks = document.querySelectorAll('.nav-link-item');
+
+          function updateActiveSection() {
+            const offset = window.scrollY + window.innerHeight * 0.35;
+            let activeId = 'hero';
+
+            for (let i = 0; i < sectionIds.length; i++) {
+              const sec = document.getElementById(sectionIds[i]);
+              if (sec && sec.offsetTop <= offset) {
+                activeId = sectionIds[i];
+              }
+            }
+
+            topNavLinks.forEach((link) => {
+              link.classList.toggle('active', link.dataset.section === activeId);
+            });
+          }
+
+          window.addEventListener('scroll', updateActiveSection, { passive: true });
+          updateActiveSection();
+        } catch (err) {
+          console.error('SharmaV Lab initialization error:', err);
+        }
+      });
+
+      /* Start Three.js 3D scroll neural environment cleanly on window load */
+      window.addEventListener('load', () => {
+        initThreeScrollStage();
+        if (typeof threeState.updateTheme === 'function') {
+          threeState.updateTheme(!document.documentElement.classList.contains('dark'));
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
